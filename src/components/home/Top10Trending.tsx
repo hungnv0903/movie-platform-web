@@ -80,11 +80,11 @@ export default function Top10Trending({
             <Link
               key={movie._id || movie.slug}
               href={`/phim/${movie.slug}`}
-              className="group relative flex items-center gap-3 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all border border-surface-variant/20 hover:border-primary-container/40 shadow-sm cursor-pointer"
+              className="group relative flex items-center gap-3 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all border border-surface-variant/20 hover:border-primary-container/40 shadow-sm cursor-pointer overflow-hidden"
             >
               {/* Stylized Neon Rank Digits */}
               <span
-                className={`text-4xl sm:text-5xl font-black italic select-none pl-1 w-12 shrink-0 text-center tracking-tighter ${
+                className={`text-3xl sm:text-[2rem] 2xl:text-4xl leading-none font-black italic tabular-nums select-none w-12 sm:w-14 pr-1.5 shrink-0 text-center tracking-tighter ${
                   isTop1
                     ? 'text-primary drop-shadow-[0_0_12px_rgba(208,188,255,0.6)]'
                     : 'text-on-surface-variant/40 group-hover:text-primary transition-colors'
@@ -94,7 +94,7 @@ export default function Top10Trending({
               </span>
 
               {/* Poster Thumbnail */}
-              <div className="relative w-16 aspect-[2/3] shrink-0 rounded-lg overflow-hidden bg-surface-container-highest shadow">
+              <div className="relative w-14 sm:w-16 aspect-[2/3] shrink-0 rounded-lg overflow-hidden bg-surface-container-highest shadow">
                 <SmartImage
                   src={posterUrl}
                   alt={movie.name}
