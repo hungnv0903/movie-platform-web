@@ -180,7 +180,7 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
                       {movie.year}
                     </span>
                   )}
-                  {movie.time && (
+                  {movie.time && /\d/.test(movie.time) && (
                     <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container">
                       <Clock className="w-3.5 h-3.5 text-tertiary" />
                       {movie.time}

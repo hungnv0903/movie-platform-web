@@ -200,14 +200,14 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
             {navLinks.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                  className={`px-2.5 2xl:px-3 py-2 rounded-xl text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
                     isActive
                       ? 'bg-surface-container-high text-primary shadow-[0_0_12px_rgba(160,120,255,0.15)]'
                       : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
@@ -228,7 +228,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setCategoryDropdownOpen(!categoryDropdownOpen)}
-                className={`px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 ${
+                className={`px-2.5 2xl:px-3 py-2 rounded-xl text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 flex items-center gap-1 ${
                   pathname.startsWith('/the-loai') || categoryDropdownOpen
                     ? 'bg-surface-container-high text-primary'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
@@ -279,7 +279,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setCountryDropdownOpen(!countryDropdownOpen)}
-                className={`px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 ${
+                className={`px-2.5 2xl:px-3 py-2 rounded-xl text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 flex items-center gap-1 ${
                   pathname.startsWith('/quoc-gia') || countryDropdownOpen
                     ? 'bg-surface-container-high text-primary'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
@@ -323,7 +323,7 @@ export default function Header() {
             {/* Diễn Viên Direct Link */}
             <Link
               href="/dien-vien"
-              className={`px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 ${
+              className={`px-2.5 2xl:px-3 py-2 rounded-xl text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 flex items-center gap-1.5 ${
                 pathname.startsWith('/dien-vien')
                   ? 'bg-surface-container-high text-primary shadow-[0_0_12px_rgba(160,120,255,0.15)] font-bold'
                   : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
@@ -338,7 +338,7 @@ export default function Header() {
         {/* Search, VIP Badge, User Menu */}
         <div className="flex items-center gap-3 md:gap-4">
           {/* Search Box */}
-          <div ref={searchRef} className="relative hidden md:block w-60 lg:w-72">
+          <div ref={searchRef} className="relative hidden md:block w-52 lg:w-60 2xl:w-72 shrink-0">
             <form
               onSubmit={handleSearchSubmit}
               className={`flex items-center w-full h-11 px-3.5 rounded-xl bg-surface-container-high/90 transition-all duration-200 border ${

@@ -50,7 +50,9 @@ export default async function HomePage() {
       <HeroBanner movie={heroMovie} />
 
       {/* Quick Category Filter Pills */}
-      <CategoryPills categories={categories} />
+      <div className={heroMovie ? '' : 'pt-24'}>
+        <CategoryPills categories={categories} />
+      </div>
 
       {/* Main Grid & Side Widget Section */}
       <div className="w-full px-4 sm:px-8 lg:px-10 py-8 grid grid-cols-1 xl:grid-cols-12 gap-8">

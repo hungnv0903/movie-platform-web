@@ -9,6 +9,7 @@ import FilterBar from '@/components/common/FilterBar';
 interface SearchPageProps {
   searchParams: Promise<{
     keyword?: string;
+    q?: string;
     page?: string;
     category?: string;
     country?: string;
@@ -32,15 +33,17 @@ function buildPageHref(
 }
 
 export async function generateMetadata({ searchParams }: SearchPageProps): Promise<Metadata> {
-  const { keyword } = await searchParams;
+  const { keyword, q } = await searchParams;
+  const term = (keyword || q || '').trim();
   return {
-    title: keyword ? `Kết quả tìm kiếm cho "${keyword}" | RoPhim` : 'Tìm kiếm phim - RoPhim',
+    title: term ? `Kết quả tìm kiếm cho "${term}" | RoPhim` : 'Tìm kiếm phim - RoPhim',
     description: 'Tìm kiếm phim nhanh chóng theo tên phim, diễn viên tại RoPhim.',
   };
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
-  const { keyword = '', page: pageStr, category, country, year: yearStr, sort } = await searchParams;
+  const { keyword: rawKeyword, q, page: pageStr, category, country, year: yearStr, sort } = await searchParams;
+  const keyword = (rawKeyword || q || '').trim();
   const page = Number(pageStr) || 1;
   const year = yearStr ? Number(yearStr) : undefined;
   const activeSort = sort || '-year';
