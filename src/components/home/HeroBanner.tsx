@@ -26,7 +26,7 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
       if (seen.has(key)) continue;
       seen.add(key);
       unique.push(item);
-      if (unique.length >= 6) break;
+      if (unique.length >= 12) break;
     }
     return unique;
   }, [movies, movie]);

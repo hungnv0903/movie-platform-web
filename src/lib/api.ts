@@ -235,6 +235,19 @@ export async function searchMovies(keyword: string, page = 1, limit = 24): Promi
   );
 }
 
+export interface HomeSliderResponse {
+  mode: 'latest' | 'manual';
+  limit: number;
+  movie_ids: string[];
+  movies: Movie[];
+}
+
+export async function getHomeSlider(): Promise<HomeSliderResponse> {
+  return fetchApi<HomeSliderResponse>('/sliders/home', {
+    next: { revalidate: 10 },
+  });
+}
+
 export async function getMoviesBySlugs(slugs: string[]): Promise<Movie[]> {
   if (!slugs || slugs.length === 0) return [];
   const results = await Promise.allSettled(

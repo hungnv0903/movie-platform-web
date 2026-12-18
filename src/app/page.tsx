@@ -1,5 +1,5 @@
 import React from 'react';
-import { getMovies, getCategories, getActors } from '@/lib/api';
+import { getMovies, getCategories, getActors, getHomeSlider } from '@/lib/api';
 import HeroBanner from '@/components/home/HeroBanner';
 import CategoryPills from '@/components/home/CategoryPills';
 import WidescreenMovieRow from '@/components/home/WidescreenMovieRow';
@@ -9,6 +9,7 @@ import HomeSidebarWidgets from '@/components/home/HomeSidebarWidgets';
 
 export default async function HomePage() {
   const [
+    sliderRes,
     recentRes,
     popularRes,
     koreaRes,
@@ -18,6 +19,7 @@ export default async function HomePage() {
     categories,
     actorsRes,
   ] = await Promise.all([
+    getHomeSlider().catch(() => null),
     getMovies({ page: 1, limit: 12, sort: '-year' }).catch(() => ({ items: [] })),
     getMovies({ page: 1, limit: 6, sort: '-view' }).catch(() => ({ items: [] })),
     getMovies({ page: 1, limit: 6, country: 'han-quoc', sort: '-year' }).catch(() => ({ items: [] })),
@@ -28,18 +30,10 @@ export default async function HomePage() {
     getActors({ page: 1, limit: 6, is_public: true }).catch(() => ({ items: [] })),
   ]);
 
-  const heroCandidates = [
-    ...(singleRes.items || []).slice(0, 3),
-    ...(popularRes.items || []).slice(0, 3),
-    ...(recentRes.items || []).slice(0, 4),
-  ];
-  const heroSeen = new Set<string>();
-  const heroMovies = heroCandidates.filter((item) => {
-    const key = item._id || item.slug;
-    if (!key || heroSeen.has(key)) return false;
-    heroSeen.add(key);
-    return true;
-  }).slice(0, 6);
+  const heroMovies =
+    sliderRes && Array.isArray(sliderRes.movies) && sliderRes.movies.length > 0
+      ? sliderRes.movies
+      : (recentRes.items || []).slice(0, 6);
   const hasHero = heroMovies.length > 0;
 
   const koreanMovies =
