@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import SmartImage from '@/components/common/SmartImage';
-import { Play, Info, Clock, Film, Eye, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, Info, Clock, Film, Eye } from 'lucide-react';
 import { Movie } from '@/lib/types';
 import { getImageUrl } from '@/lib/api';
 import { getMovieBadgeInfo, getMovieTypeLabel, isSingleMovieType } from '@/lib/movie-utils';
@@ -51,25 +51,17 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
   const isSingle = isSingleMovieType(currentMovie.type);
   const hasMultiple = slides.length > 1;
 
-  const goPrev = () => {
-    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  };
-
-  const goNext = () => {
-    setActiveIndex((prev) => (prev + 1) % slides.length);
-  };
-
   return (
     <section
       aria-roledescription="carousel"
       aria-label="Phim nổi bật"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="group relative w-full min-h-[580px] sm:min-h-[640px] lg:h-[680px] flex items-center justify-start overflow-hidden"
+      className="relative w-full min-h-[580px] sm:min-h-[640px] lg:h-[680px] flex items-center justify-start overflow-hidden"
     >
       {/* Cross-fading Background Slides */}
       {slides.map((item, idx) => {
-        const bgUrl = getImageUrl(item.poster_url || item.thumb_url);
+        const bgUrl = getImageUrl(item.thumb_url || item.poster_url);
         const isActive = idx === safeIndex;
         return (
           <div
@@ -87,30 +79,8 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
         );
       })}
 
-      {/* Prev / Next Navigation Arrows */}
-      {hasMultiple && (
-        <>
-          <button
-            type="button"
-            onClick={goPrev}
-            aria-label="Slide trước"
-            className="hidden sm:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-surface-container-lowest/60 hover:bg-primary-container text-on-surface hover:text-surface-container-lowest items-center justify-center backdrop-blur-md border border-surface-variant/40 opacity-80 lg:opacity-0 lg:group-hover:opacity-100 transition-all duration-200 shadow-lg"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Slide tiếp theo"
-            className="hidden sm:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-surface-container-lowest/60 hover:bg-primary-container text-on-surface hover:text-surface-container-lowest items-center justify-center backdrop-blur-md border border-surface-variant/40 opacity-80 lg:opacity-0 lg:group-hover:opacity-100 transition-all duration-200 shadow-lg"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </>
-      )}
-
       {/* Hero Content */}
-      <div className="relative w-full px-4 sm:px-16 lg:px-20 pt-28 pb-16 sm:pb-12 flex flex-col justify-end lg:justify-center h-full z-10">
+      <div className="relative w-full px-4 sm:px-8 lg:px-10 pt-28 pb-16 sm:pb-12 flex flex-col justify-end lg:justify-center h-full z-10">
         <div
           key={currentMovie._id || currentMovie.slug}
           className="max-w-2xl flex flex-col gap-3.5 animate-fade-in"
@@ -207,7 +177,7 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
 
         {/* Bottom Slider Controls: Thumbnail Strip (Desktop) & Dots (Mobile) */}
         {hasMultiple && (
-          <div className="mt-6 lg:mt-0 lg:absolute lg:bottom-7 lg:right-20 flex items-center gap-2.5 z-20">
+          <div className="mt-6 lg:mt-0 lg:absolute lg:bottom-7 lg:right-10 flex items-center gap-2.5 z-20">
             {/* Desktop Thumbnail Previews */}
             <div className="hidden md:flex items-center gap-2">
               {slides.map((item, idx) => {
