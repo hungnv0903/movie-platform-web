@@ -166,7 +166,6 @@ export default function Header() {
   };
 
   const navLinks = [
-    { label: 'Trang Chủ', href: '/' },
     { label: 'Phim Bộ', href: '/danh-sach/phim-bo' },
     { label: 'Chiếu Rạp', href: '/danh-sach/chieu-rap' },
     { label: 'Hoạt Hình', href: '/danh-sach/hoat-hinh' },
