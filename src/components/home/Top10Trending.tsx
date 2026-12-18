@@ -20,7 +20,7 @@ export default function Top10Trending({
   const [activeTab, setActiveTab] = useState<'series' | 'single'>('series');
 
   const currentList = activeTab === 'series' ? seriesMovies : singleMovies;
-  const displayMovies = currentList.slice(0, 8); // Top 8 displayed in 2 rows of 4 columns
+  const displayMovies = currentList.slice(0, 10); // Top 10 displayed in 2 rows of 5 on xl screens
 
   return (
     <section className="flex flex-col gap-4 p-4 sm:p-6 rounded-2xl bg-surface-container-lowest/80 backdrop-blur-md border border-surface-variant/20 shadow-md">
@@ -61,7 +61,7 @@ export default function Top10Trending({
       </div>
 
       {/* Grid of Top Ranked Movies */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 pt-1">
         {displayMovies.map((movie, index) => {
           const rank = index + 1;
           const rankFormatted = rank < 10 ? `0${rank}` : `${rank}`;

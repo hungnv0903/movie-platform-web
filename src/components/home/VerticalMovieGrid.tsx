@@ -16,6 +16,7 @@ interface VerticalMovieGridProps {
   topRightBadgeText?: string;
   movies: Movie[];
   limit?: number;
+  columnsClassName?: string;
 }
 
 export default function VerticalMovieGrid({
@@ -26,6 +27,7 @@ export default function VerticalMovieGrid({
   topRightBadgeText,
   movies,
   limit = 10,
+  columnsClassName = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5',
 }: VerticalMovieGridProps) {
   if (!movies || movies.length === 0) return null;
 
@@ -58,7 +60,7 @@ export default function VerticalMovieGrid({
       </div>
 
       {/* 2:3 Vertical Movie Posters Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <div className={`grid ${columnsClassName} gap-4`}>
         {displayMovies.map((movie) => {
           const posterUrl = getImageUrl(movie.poster_url || movie.thumb_url);
           const badgeInfo = getMovieBadgeInfo(movie);

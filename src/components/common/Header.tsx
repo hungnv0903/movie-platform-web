@@ -20,7 +20,6 @@ import {
   ChevronDown,
   Layers,
   Globe2,
-  Users,
   ListVideo,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
@@ -168,7 +167,6 @@ export default function Header() {
 
   const navLinks = [
     { label: 'Trang Chủ', href: '/' },
-    { label: 'Phim Lẻ', href: '/danh-sach/phim-le' },
     { label: 'Phim Bộ', href: '/danh-sach/phim-bo' },
     { label: 'Chiếu Rạp', href: '/danh-sach/chieu-rap' },
     { label: 'Hoạt Hình', href: '/danh-sach/hoat-hinh' },
@@ -319,19 +317,6 @@ export default function Header() {
                 </div>
               )}
             </div>
-
-            {/* Diễn Viên Direct Link */}
-            <Link
-              href="/dien-vien"
-              className={`px-2.5 2xl:px-3 py-2 rounded-xl text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 flex items-center gap-1.5 ${
-                pathname.startsWith('/dien-vien')
-                  ? 'bg-surface-container-high text-primary shadow-[0_0_12px_rgba(160,120,255,0.15)] font-bold'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
-              }`}
-            >
-              <Users className="w-4 h-4 text-primary" />
-              <span>Diễn Viên</span>
-            </Link>
           </nav>
         </div>
 
@@ -555,16 +540,6 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-
-          {/* Diễn Viên link */}
-          <Link
-            href="/dien-vien"
-            onClick={() => setMobileMenuOpen(false)}
-            className="px-3 py-2.5 rounded-lg text-sm font-semibold text-primary hover:bg-surface-container flex items-center gap-2"
-          >
-            <Users className="w-4 h-4" />
-            <span>Diễn Viên</span>
-          </Link>
 
           {/* Mobile Thể Loại Accordion */}
           <div className="border-t border-surface-variant/30 pt-2">
