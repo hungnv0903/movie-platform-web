@@ -106,6 +106,15 @@ export interface WatchHistoryItem {
   watched_at?: string;
 }
 
+export type OAuthProviderName = 'google' | 'facebook' | 'github';
+
+export interface AuthProviderInfo {
+  provider: OAuthProviderName;
+  provider_id: string;
+  email?: string;
+  linked_at?: string;
+}
+
 export interface User {
   _id: string;
   username: string;
@@ -114,6 +123,9 @@ export interface User {
   avatar?: string;
   role: 'user' | 'admin';
   favorite_movies?: string[];
+  email_verified?: boolean;
+  auth_providers?: AuthProviderInfo[];
+  has_password?: boolean;
 }
 
 export interface ApiStatusResponse {

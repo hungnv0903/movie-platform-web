@@ -61,6 +61,17 @@ async function parseErrorMessage(res: Response): Promise<string> {
 
 let refreshPromise: Promise<string | null> | null = null;
 
+export interface OAuthProviderItem {
+  id: 'google' | 'facebook' | 'github';
+  name: string;
+}
+
+export async function getOAuthProvidersApi(): Promise<{ providers: OAuthProviderItem[] }> {
+  return fetchApi<{ providers: OAuthProviderItem[] }>('/auth/oauth/providers', {
+    cache: 'no-store',
+  });
+}
+
 export async function refreshAccessTokenApi(): Promise<string | null> {
   if (refreshPromise) return refreshPromise;
   refreshPromise = (async () => {

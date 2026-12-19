@@ -11,6 +11,7 @@ import {
   updateWatchHistoryApi,
   removeWatchHistoryApi,
   logoutApi,
+  refreshAccessTokenApi,
 } from '@/lib/api';
 import { extractErrorMessage } from '@/lib/movie-utils';
 
@@ -54,6 +55,7 @@ interface AuthContextType {
   closeAuthModal: () => void;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   register: (username: string, email: string, password: string) => Promise<{ success: boolean; error?: string }>;
+  completeOAuthLogin: () => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
   favorites: string[];
   toggleFavorite: (movieSlug: string, movieId?: string) => Promise<void>;
@@ -145,6 +147,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           name: u.name,
           avatar: u.avatar,
           role: u.role || 'user',
+          email_verified: u.email_verified,
+          auth_providers: u.auth_providers,
+          has_password: u.has_password,
         };
         setUser(refreshedUser);
         localStorage.setItem('rophim_user', JSON.stringify(refreshedUser));
@@ -383,6 +388,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const completeOAuthLogin = useCallback(async () => {
+    const newToken = await refreshAccessTokenApi();
+    if (!newToken) {
+      return { success: false, error: 'Không thể xác thực phiên đăng nhập từ mạng xã hội.' };
+    }
+    setToken(newToken);
+    localStorage.setItem('rophim_access_token', newToken);
+    await syncServerUserData(newToken);
+    closeAuthModal();
+    return { success: true };
+  }, [syncServerUserData, closeAuthModal]);
+
   const refreshUser = useCallback(async () => {
     const savedToken = localStorage.getItem('rophim_access_token');
     if (savedToken) {
@@ -401,6 +418,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       closeAuthModal,
       login,
       register,
+      completeOAuthLogin,
       logout,
       favorites,
       toggleFavorite,
@@ -421,6 +439,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       closeAuthModal,
       login,
       register,
+      completeOAuthLogin,
       logout,
       favorites,
       toggleFavorite,

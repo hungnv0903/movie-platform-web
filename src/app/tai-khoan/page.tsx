@@ -695,31 +695,53 @@ function AccountPageContent() {
                   </form>
                 </div>
 
-                {/* Change Password */}
+                {/* Change Password / Linked Social Providers */}
                 <div className="glass-panel rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
                   <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-6 flex items-center gap-3">
                     <span className="w-2 h-6 rounded-full bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.4)]" />
-                    Đổi mật khẩu
+                    {user?.has_password === false ? 'Liên kết đăng nhập' : 'Đổi mật khẩu'}
                   </h2>
 
-                  {passwordMsg && (
-                    <div
-                      className={`mb-6 p-4 rounded-xl flex items-center gap-3 text-sm font-semibold ${
-                        passwordMsg.type === 'success'
-                          ? 'bg-emerald-950/60 border border-emerald-500/40 text-emerald-300'
-                          : 'bg-rose-950/60 border border-rose-500/40 text-rose-300'
-                      }`}
-                    >
-                      {passwordMsg.type === 'success' ? (
-                        <CheckCircle2 className="w-5 h-5 shrink-0" />
-                      ) : (
-                        <AlertCircle className="w-5 h-5 shrink-0" />
-                      )}
-                      <span>{passwordMsg.text}</span>
+                  {Array.isArray(user?.auth_providers) && user.auth_providers.length > 0 && (
+                    <div className="mb-6 flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-semibold text-slate-400 mr-1">
+                        Đã liên kết:
+                      </span>
+                      {user.auth_providers.map((ap) => (
+                        <span
+                          key={`${ap.provider}-${ap.provider_id}`}
+                          className="px-2.5 py-1 rounded-full text-xs font-bold capitalize bg-primary-container/20 text-primary border border-primary/30"
+                        >
+                          {ap.provider}
+                        </span>
+                      ))}
                     </div>
                   )}
 
-                  <form onSubmit={handleChangePassword} className="space-y-5">
+                  {user?.has_password === false ? (
+                    <div className="p-4 rounded-xl bg-surface-container/60 border border-surface-variant/30 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      Tài khoản này đang đăng nhập bằng mạng xã hội và chưa đặt mật khẩu cục bộ. Bạn có thể tiếp tục sử dụng nút đăng nhập mạng xã hội tương ứng.
+                    </div>
+                  ) : (
+                    <>
+                      {passwordMsg && (
+                        <div
+                          className={`mb-6 p-4 rounded-xl flex items-center gap-3 text-sm font-semibold ${
+                            passwordMsg.type === 'success'
+                              ? 'bg-emerald-950/60 border border-emerald-500/40 text-emerald-300'
+                              : 'bg-rose-950/60 border border-rose-500/40 text-rose-300'
+                          }`}
+                        >
+                          {passwordMsg.type === 'success' ? (
+                            <CheckCircle2 className="w-5 h-5 shrink-0" />
+                          ) : (
+                            <AlertCircle className="w-5 h-5 shrink-0" />
+                          )}
+                          <span>{passwordMsg.text}</span>
+                        </div>
+                      )}
+
+                      <form onSubmit={handleChangePassword} className="space-y-5">
                     <div className="space-y-2">
                       <label className="block text-xs font-semibold text-slate-400 tracking-wider" htmlFor="current-password">
                         Mật khẩu hiện tại
@@ -784,7 +806,9 @@ function AccountPageContent() {
                         )}
                       </button>
                     </div>
-                  </form>
+                      </form>
+                    </>
+                  )}
                 </div>
               </div>
             )}
