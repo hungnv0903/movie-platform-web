@@ -117,6 +117,17 @@ export default function DiscussionComments({
     };
   }, [movieSlug, movieId]);
 
+  useEffect(() => {
+    const handleRatingsUpdated = (event: Event) => {
+      const detail = (event as CustomEvent<{ movieId?: string }>).detail;
+      if (!detail?.movieId || !movieId || detail.movieId === movieId) {
+        void loadRatings();
+      }
+    };
+    window.addEventListener('movie-ratings-updated', handleRatingsUpdated);
+    return () => window.removeEventListener('movie-ratings-updated', handleRatingsUpdated);
+  }, [movieId, loadRatings]);
+
   // Organize top-level comments & replies map
   const { topLevelComments, repliesByParent } = useMemo(() => {
     const repliesMap = new Map<string, CommentItem[]>();

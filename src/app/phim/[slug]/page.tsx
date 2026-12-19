@@ -79,7 +79,7 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
 
   const relatedMovies = (relatedRes.items || []).filter((m) => m.slug !== movie.slug);
 
-  const backdropUrl = getImageUrl(movie.thumb_url || movie.poster_url);
+  const backdropUrl = getImageUrl(movie.backdrop_url || movie.thumb_url || movie.poster_url);
   const posterUrl = getImageUrl(movie.poster_url || movie.thumb_url);
   const badgeInfo = getMovieBadgeInfo(movie);
 

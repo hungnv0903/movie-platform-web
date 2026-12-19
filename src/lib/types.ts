@@ -59,6 +59,7 @@ export interface Movie {
   status?: 'completed' | 'ongoing' | 'trailer' | string;
   thumb_url?: string;
   poster_url?: string;
+  backdrop_url?: string;
   galleries?: string[];
   is_public?: boolean;
   is_copyright?: boolean;
@@ -203,4 +204,26 @@ export interface FilmReportResponse {
   _id?: string;
   status?: string;
   message?: string;
+}
+
+export type NotificationType = 'comment_reply' | 'report_update' | 'system';
+
+export interface NotificationItem {
+  _id: string;
+  user_id: string;
+  type: NotificationType;
+  title: string;
+  message: string;
+  link?: string;
+  is_read: boolean;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface NotificationsResponse {
+  items: NotificationItem[];
+  total: number;
+  unreadCount: number;
+  page: number;
+  totalPages: number;
 }

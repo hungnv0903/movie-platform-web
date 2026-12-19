@@ -14,6 +14,8 @@ import {
   AvatarImage,
   PlaylistItem,
   FilmReportResponse,
+  NotificationsResponse,
+  NotificationItem,
 } from './types';
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
@@ -571,5 +573,53 @@ export async function submitFilmReportApi(
   return fetchApi<FilmReportResponse>('/film-reports', {
     method: 'POST',
     body: JSON.stringify(data),
+  });
+}
+
+// ==================== NOTIFICATIONS API ====================
+export async function getNotificationsApi(
+  token: string,
+  page = 1,
+  limit = 20
+): Promise<NotificationsResponse> {
+  return authFetchApi<NotificationsResponse>(`/notifications?page=${page}&limit=${limit}`, token);
+}
+
+export async function getUnreadNotificationCountApi(
+  token: string
+): Promise<{ unreadCount: number }> {
+  return authFetchApi<{ unreadCount: number }>('/notifications/unread-count', token);
+}
+
+export async function markNotificationReadApi(
+  token: string,
+  id: string
+): Promise<NotificationItem> {
+  return authFetchApi<NotificationItem>(`/notifications/${encodeURIComponent(id)}/read`, token, {
+    method: 'PUT',
+  });
+}
+
+export async function markAllNotificationsReadApi(
+  token: string
+): Promise<{ success: boolean; modifiedCount: number }> {
+  return authFetchApi<{ success: boolean; modifiedCount: number }>('/notifications/read-all', token, {
+    method: 'PUT',
+  });
+}
+
+export async function deleteNotificationApi(
+  token: string,
+  id: string
+): Promise<{ success: boolean }> {
+  return authFetchApi<{ success: boolean }>(`/notifications/${encodeURIComponent(id)}`, token, {
+    method: 'DELETE',
+  });
+}
+
+// ==================== SELF-SERVICE ACCOUNT DELETE ====================
+export async function deleteMyAccountApi(token: string): Promise<ApiStatusResponse> {
+  return authFetchApi<ApiStatusResponse>('/users/me', token, {
+    method: 'DELETE',
   });
 }

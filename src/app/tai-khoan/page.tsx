@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import Link from 'next/link';
 import SmartImage from '@/components/common/SmartImage';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Heart,
   Clock,
@@ -38,9 +38,14 @@ import {
   updatePlaylistApi,
   deletePlaylistApi,
   removeMovieFromPlaylistApi,
+  getNotificationsApi,
+  markNotificationReadApi,
+  markAllNotificationsReadApi,
+  deleteNotificationApi,
+  deleteMyAccountApi,
 } from '@/lib/api';
 import { extractErrorMessage } from '@/lib/movie-utils';
-import { Movie, PlaylistItem } from '@/lib/types';
+import { Movie, NotificationItem, PlaylistItem } from '@/lib/types';
 import MovieCard from '@/components/common/MovieCard';
 import AvatarPickerModal from '@/components/account/AvatarPickerModal';
 
@@ -56,6 +61,7 @@ function formatSeconds(secs: number): string {
 }
 
 function AccountPageContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const urlTab = searchParams.get('tab') as TabType | null;
 
@@ -138,6 +144,99 @@ function AccountPageContent() {
   const [editingPlName, setEditingPlName] = useState('');
   const [confirmDeletePlId, setConfirmDeletePlId] = useState<string | null>(null);
   const [confirmClearHistory, setConfirmClearHistory] = useState(false);
+
+  // Notifications state
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [loadingNotifications, setLoadingNotifications] = useState(false);
+  const [notifError, setNotifError] = useState<string | null>(null);
+
+  // Self-service account deletion state
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [deleteAccountError, setDeleteAccountError] = useState<string | null>(null);
+
+  const loadNotifications = useCallback(async () => {
+    if (!token) {
+      setNotifications([]);
+      setUnreadNotifications(0);
+      return;
+    }
+    setLoadingNotifications(true);
+    setNotifError(null);
+    try {
+      const res = await getNotificationsApi(token, 1, 30);
+      setNotifications(Array.isArray(res?.items) ? res.items : []);
+      setUnreadNotifications(typeof res?.unreadCount === 'number' ? res.unreadCount : 0);
+    } catch (err) {
+      setNotifError(extractErrorMessage(err, 'Không thể tải thông báo.'));
+    } finally {
+      setLoadingNotifications(false);
+    }
+  }, [token]);
+
+  useEffect(() => {
+    if (activeTab === 'notifications' && token) {
+      const t = window.setTimeout(() => {
+        void loadNotifications();
+      }, 0);
+      return () => window.clearTimeout(t);
+    }
+  }, [activeTab, token, loadNotifications]);
+
+  const handleMarkNotificationRead = async (id: string) => {
+    if (!token) return;
+    try {
+      await markNotificationReadApi(token, id);
+      setNotifications((prev) => prev.map((n) => (n._id === id ? { ...n, is_read: true } : n)));
+      setUnreadNotifications((prev) => Math.max(0, prev - 1));
+      window.dispatchEvent(new Event('notifications-updated'));
+    } catch {
+      // Ignore transient errors
+    }
+  };
+
+  const handleMarkAllNotificationsRead = async () => {
+    if (!token) return;
+    try {
+      await markAllNotificationsReadApi(token);
+      setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+      setUnreadNotifications(0);
+      window.dispatchEvent(new Event('notifications-updated'));
+    } catch (err) {
+      setNotifError(extractErrorMessage(err, 'Không thể cập nhật thông báo.'));
+    }
+  };
+
+  const handleDeleteNotification = async (id: string) => {
+    if (!token) return;
+    try {
+      const target = notifications.find((n) => n._id === id);
+      await deleteNotificationApi(token, id);
+      setNotifications((prev) => prev.filter((n) => n._id !== id));
+      if (target && !target.is_read) {
+        setUnreadNotifications((prev) => Math.max(0, prev - 1));
+      }
+      window.dispatchEvent(new Event('notifications-updated'));
+    } catch (err) {
+      setNotifError(extractErrorMessage(err, 'Không thể xóa thông báo.'));
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    if (!token || deleteConfirmText.trim().toUpperCase() !== 'XOA') return;
+    setIsDeletingAccount(true);
+    setDeleteAccountError(null);
+    try {
+      await deleteMyAccountApi(token);
+      logout();
+      router.push('/');
+    } catch (err) {
+      setDeleteAccountError(extractErrorMessage(err, 'Không thể xóa tài khoản lúc này.'));
+    } finally {
+      setIsDeletingAccount(false);
+    }
+  };
 
   const loadPlaylists = useCallback(async () => {
     if (!token) {
@@ -810,6 +909,48 @@ function AccountPageContent() {
                     </>
                   )}
                 </div>
+
+                {/* Danger Zone: Self-service account deletion */}
+                {user && (
+                  <div className="mt-10 pt-8 border-t border-rose-500/20">
+                    <h2 className="text-base font-bold text-rose-300 flex items-center gap-2 mb-2">
+                      <AlertCircle className="w-4 h-4 text-rose-400" />
+                      <span>Vùng nguy hiểm — Xóa tài khoản</span>
+                    </h2>
+                    <p className="text-xs text-slate-400 mb-4 max-w-xl">
+                      Hành động này sẽ xóa vĩnh viễn tài khoản cùng toàn bộ danh sách phát, đánh giá, lịch sử xem và thông báo của bạn. Không thể hoàn tác.
+                    </p>
+                    {deleteAccountError && (
+                      <div className="mb-3 p-3 rounded-xl bg-rose-950/40 border border-rose-500/30 text-xs text-rose-300 flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{deleteAccountError}</span>
+                      </div>
+                    )}
+                    <div className="flex flex-wrap items-center gap-3 max-w-md">
+                      <input
+                        type="text"
+                        value={deleteConfirmText}
+                        onChange={(e) => setDeleteConfirmText(e.target.value)}
+                        placeholder="Nhập XOA để xác nhận"
+                        aria-label="Xác nhận xóa tài khoản"
+                        className="flex-1 min-w-[180px] h-11 px-4 rounded-xl glass-input text-sm text-slate-100 placeholder-slate-500 border-rose-500/30 focus:border-rose-400"
+                      />
+                      <button
+                        type="button"
+                        disabled={deleteConfirmText.trim().toUpperCase() !== 'XOA' || isDeletingAccount}
+                        onClick={() => void handleDeleteAccount()}
+                        className="inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      >
+                        {isDeletingAccount ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <Trash2 className="w-4 h-4" />
+                        )}
+                        <span>Xóa tài khoản</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
@@ -1247,25 +1388,130 @@ function AccountPageContent() {
               </div>
             )}
 
-            {/* TAB: THÔNG BÁO (Honest Empty State) */}
+            {/* TAB: THÔNG BÁO (Real DB-backed Notifications) */}
             {activeTab === 'notifications' && (
               <div className="glass-panel rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
-                <div className="flex items-center gap-3 mb-6 pb-4 border-b border-primary/15">
-                  <span className="w-2 h-6 rounded-full bg-secondary shadow-[0_0_16px_rgba(76,215,246,0.4)]" />
-                  <h1 className="text-xl sm:text-2xl font-bold text-white">Hộp thư thông báo</h1>
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-primary/15">
+                  <div className="flex items-center gap-3">
+                    <span className="w-2 h-6 rounded-full bg-secondary shadow-[0_0_16px_rgba(76,215,246,0.4)]" />
+                    <h1 className="text-xl sm:text-2xl font-bold text-white">Hộp thư thông báo</h1>
+                    {unreadNotifications > 0 && (
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                        {unreadNotifications} chưa đọc
+                      </span>
+                    )}
+                  </div>
+                  {user && unreadNotifications > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => void handleMarkAllNotificationsRead()}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-secondary border border-secondary/25 transition-colors"
+                    >
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Đánh dấu tất cả đã đọc</span>
+                    </button>
+                  )}
                 </div>
 
-                <div className="py-16 text-center flex flex-col items-center justify-center gap-4">
-                  <div className="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center text-slate-400">
-                    <Bell className="w-8 h-8 opacity-60" />
+                {!user ? (
+                  <div className="py-12 text-center space-y-3">
+                    <p className="text-sm text-slate-300">Vui lòng đăng nhập để xem thông báo của bạn.</p>
+                    <button
+                      type="button"
+                      onClick={() => openAuthModal('login')}
+                      className="px-5 py-2 rounded-xl bg-primary-container text-[#0b0f10] text-xs font-bold"
+                    >
+                      Đăng nhập ngay
+                    </button>
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-white">Chưa có thông báo mới</h3>
-                    <p className="text-xs text-slate-400 mt-1 max-w-sm">
-                      Các thông báo về tập phim mới và hoạt động tài khoản của bạn sẽ hiển thị tại đây khi có cập nhật.
-                    </p>
-                  </div>
-                </div>
+                ) : (
+                  <>
+                    {notifError && (
+                      <div className="mb-4 p-3 rounded-xl bg-rose-950/40 border border-rose-500/30 text-xs text-rose-300 flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{notifError}</span>
+                      </div>
+                    )}
+                    {loadingNotifications ? (
+                      <div className="space-y-3">
+                        {Array.from({ length: 4 }).map((_, i) => (
+                          <div key={i} className="h-20 rounded-xl bg-surface-container animate-pulse" />
+                        ))}
+                      </div>
+                    ) : notifications.length === 0 ? (
+                      <div className="py-16 text-center flex flex-col items-center justify-center gap-4">
+                        <div className="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center text-slate-400">
+                          <Bell className="w-8 h-8 opacity-60" />
+                        </div>
+                        <div>
+                          <h3 className="text-base font-bold text-white">Chưa có thông báo mới</h3>
+                          <p className="text-xs text-slate-400 mt-1 max-w-sm">
+                            Khi có người trả lời bình luận của bạn hoặc báo lỗi tập phim được xử lý, thông báo sẽ xuất hiện tại đây.
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {notifications.map((n) => (
+                          <div
+                            key={n._id}
+                            className={`flex items-start gap-3 p-4 rounded-xl border transition-colors ${
+                              n.is_read
+                                ? 'bg-surface-container/40 border-surface-variant/25'
+                                : 'bg-primary-container/10 border-primary/35'
+                            }`}
+                          >
+                            <div
+                              className={`w-2.5 h-2.5 mt-1.5 rounded-full shrink-0 ${
+                                n.is_read ? 'bg-slate-600' : 'bg-primary shadow-[0_0_8px_rgba(208,188,255,0.8)]'
+                              }`}
+                            />
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="text-sm font-bold text-white">{n.title}</h3>
+                                <span className="text-[11px] text-outline">
+                                  {n.createdAt ? new Date(n.createdAt).toLocaleString('vi-VN') : ''}
+                                </span>
+                              </div>
+                              <p className="text-xs text-on-surface-variant leading-relaxed">{n.message}</p>
+                              {n.link && (
+                                <Link
+                                  href={n.link}
+                                  onClick={() => {
+                                    if (!n.is_read) void handleMarkNotificationRead(n._id);
+                                  }}
+                                  className="inline-block text-xs font-semibold text-primary hover:underline pt-0.5"
+                                >
+                                  Xem chi tiết →
+                                </Link>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              {!n.is_read && (
+                                <button
+                                  type="button"
+                                  onClick={() => void handleMarkNotificationRead(n._id)}
+                                  aria-label="Đánh dấu đã đọc"
+                                  className="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-secondary"
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => void handleDeleteNotification(n._id)}
+                                aria-label="Xóa thông báo"
+                                className="p-1.5 rounded-lg bg-rose-950/30 hover:bg-rose-900/40 text-rose-300"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                )}
               </div>
             )}
           </section>

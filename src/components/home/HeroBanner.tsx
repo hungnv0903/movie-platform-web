@@ -61,7 +61,7 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
     >
       {/* Cross-fading Background Slides */}
       {slides.map((item, idx) => {
-        const bgUrl = getImageUrl(item.thumb_url || item.poster_url);
+        const bgUrl = getImageUrl(item.backdrop_url || item.thumb_url || item.poster_url);
         const isActive = idx === safeIndex;
         return (
           <div
@@ -111,7 +111,10 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
             </h1>
             {currentMovie.origin_name && (
               <p className="text-sm sm:text-base text-primary font-medium">
-                {currentMovie.origin_name} {currentMovie.year ? `(${currentMovie.year})` : ''}
+                {currentMovie.origin_name}
+                {currentMovie.year && !currentMovie.origin_name.includes(String(currentMovie.year))
+                  ? ` (${currentMovie.year})`
+                  : ''}
               </p>
             )}
             <p className="text-xs sm:text-sm text-on-surface-variant line-clamp-3 leading-relaxed max-w-lg mt-1.5 sm:mt-2">

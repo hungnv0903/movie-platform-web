@@ -21,10 +21,17 @@ import {
   Layers,
   Globe2,
   ListVideo,
+  Loader2,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { getCategories, getCountries, getImageUrl } from '@/lib/api';
-import { Category, Country } from '@/lib/types';
+import {
+  getCategories,
+  getCountries,
+  getImageUrl,
+  getUnreadNotificationCountApi,
+  searchMovies,
+} from '@/lib/api';
+import { Category, Country, Movie } from '@/lib/types';
 
 const POPULAR_SEARCHES = [
   'Dune: Part Two',
@@ -85,10 +92,13 @@ const DEFAULT_COUNTRIES: Country[] = [
 export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, logout, openAuthModal } = useAuth();
+  const { user, token, logout, openAuthModal } = useAuth();
 
   const [searchFocused, setSearchFocused] = useState(false);
   const [searchKeyword, setSearchKeyword] = useState('');
+  const [searchSuggestions, setSearchSuggestions] = useState<Movie[]>([]);
+  const [isSearchingSuggestions, setIsSearchingSuggestions] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
@@ -156,6 +166,62 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isTransparentHeader]);
+
+  // Debounced live search autocomplete suggestions
+  useEffect(() => {
+    const trimmed = searchKeyword.trim();
+    if (!searchFocused || trimmed.length < 2) {
+      return;
+    }
+
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      setIsSearchingSuggestions(true);
+      searchMovies(trimmed, 1, 6)
+        .then((res) => {
+          if (!cancelled) {
+            setSearchSuggestions(Array.isArray(res?.items) ? res.items : []);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setSearchSuggestions([]);
+        })
+        .finally(() => {
+          if (!cancelled) setIsSearchingSuggestions(false);
+        });
+    }, 250);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [searchKeyword, searchFocused]);
+
+  // Fetch unread notification count when logged in
+  useEffect(() => {
+    if (!token || !user) {
+      return;
+    }
+    let cancelled = false;
+    const loadUnread = () => {
+      getUnreadNotificationCountApi(token)
+        .then((res) => {
+          if (!cancelled && typeof res?.unreadCount === 'number') {
+            setUnreadCount(res.unreadCount);
+          }
+        })
+        .catch(() => {});
+    };
+    loadUnread();
+    const handleUpdated = () => loadUnread();
+    window.addEventListener('notifications-updated', handleUpdated);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('notifications-updated', handleUpdated);
+    };
+  }, [token, user, pathname]);
+
+  const effectiveUnreadCount = token && user ? unreadCount : 0;
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -339,36 +405,104 @@ export default function Header() {
               <input
                 type="text"
                 value={searchKeyword}
-                onChange={(e) => setSearchKeyword(e.target.value)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchKeyword(val);
+                  if (val.trim().length < 2) {
+                    setSearchSuggestions([]);
+                    setIsSearchingSuggestions(false);
+                  }
+                }}
                 onFocus={() => setSearchFocused(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') setSearchFocused(false);
+                }}
                 placeholder="Tìm phim, diễn viên..."
                 className="w-full bg-transparent border-none outline-none text-sm text-on-surface placeholder:text-outline"
               />
             </form>
 
-            {/* Popular Searches Dropdown */}
+            {/* Autocomplete / Popular Searches Dropdown */}
             {searchFocused && (
-              <div className="absolute left-0 right-0 top-12 mt-1.5 p-4 rounded-xl bg-surface-container-high/95 backdrop-blur-xl border border-surface-variant flex flex-col gap-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.8)] z-50">
-                <div className="flex items-center justify-between text-xs text-outline font-semibold">
-                  <span>Tìm Kiếm Phổ Biến</span>
-                  <TrendingUp className="w-4 h-4 text-tertiary" />
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {POPULAR_SEARCHES.map((term) => (
-                    <button
-                      key={term}
-                      type="button"
-                      onClick={() => {
-                        setSearchKeyword(term);
-                        setSearchFocused(false);
-                        router.push(`/tim-kiem?keyword=${encodeURIComponent(term)}`);
-                      }}
-                      className="px-2.5 py-1 rounded-lg bg-surface-container text-xs text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors"
-                    >
-                      {term}
-                    </button>
-                  ))}
-                </div>
+              <div className="absolute left-0 right-0 top-12 mt-1.5 p-3.5 rounded-xl bg-surface-container-high/95 backdrop-blur-xl border border-surface-variant flex flex-col gap-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.85)] z-50 min-w-[300px]">
+                {searchKeyword.trim().length >= 2 ? (
+                  <>
+                    <div className="flex items-center justify-between text-[11px] text-outline font-semibold px-1">
+                      <span>Gợi ý tìm kiếm</span>
+                      {isSearchingSuggestions && <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />}
+                    </div>
+                    {isSearchingSuggestions && searchSuggestions.length === 0 ? (
+                      <div className="py-4 text-center text-xs text-outline">Đang tìm phim...</div>
+                    ) : searchSuggestions.length > 0 ? (
+                      <div className="flex flex-col gap-1 max-h-80 overflow-y-auto">
+                        {searchSuggestions.map((item) => (
+                          <Link
+                            key={item._id || item.slug}
+                            href={`/phim/${item.slug}`}
+                            onClick={() => setSearchFocused(false)}
+                            className="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-surface-container transition-colors group"
+                          >
+                            <div className="relative w-10 h-14 shrink-0 rounded overflow-hidden bg-surface-container-highest">
+                              <SmartImage
+                                src={getImageUrl(item.poster_url || item.thumb_url)}
+                                alt={item.name}
+                                fill
+                                sizes="40px"
+                                className="object-cover"
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-semibold text-white group-hover:text-primary truncate">
+                                {item.name}
+                              </p>
+                              <p className="text-[11px] text-outline truncate">
+                                {item.origin_name ? `${item.origin_name} • ` : ''}
+                                {item.year || 'N/A'} • {item.quality || 'HD'}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSearchFocused(false);
+                            router.push(`/tim-kiem?keyword=${encodeURIComponent(searchKeyword.trim())}`);
+                          }}
+                          className="mt-1 py-2 text-center text-xs font-semibold text-primary hover:text-white bg-surface-container/60 hover:bg-primary-container/20 rounded-lg transition-colors"
+                        >
+                          Xem tất cả kết quả cho &quot;{searchKeyword.trim()}&quot;
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="py-4 text-center text-xs text-outline">
+                        Không tìm thấy phim phù hợp
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-between text-xs text-outline font-semibold">
+                      <span>Tìm Kiếm Phổ Biến</span>
+                      <TrendingUp className="w-4 h-4 text-tertiary" />
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {POPULAR_SEARCHES.map((term) => (
+                        <button
+                          key={term}
+                          type="button"
+                          onClick={() => {
+                            setSearchKeyword(term);
+                            setSearchFocused(false);
+                            router.push(`/tim-kiem?keyword=${encodeURIComponent(term)}`);
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-surface-container text-xs text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors"
+                        >
+                          {term}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>
@@ -392,6 +526,11 @@ export default function Header() {
                 className="flex items-center justify-center px-3 py-1.5 text-slate-300 hover:text-white transition-colors relative"
               >
                 <Bell className="w-5 h-5" />
+                {effectiveUnreadCount > 0 && (
+                  <span className="absolute top-0.5 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-[0_0_8px_rgba(244,63,94,0.7)]">
+                    {effectiveUnreadCount > 99 ? '99+' : effectiveUnreadCount}
+                  </span>
+                )}
               </Link>
 
               {/* Current User Avatar Capsule */}

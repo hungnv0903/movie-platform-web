@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Play, Heart, Share2, Check, Sparkles, Star, BookmarkPlus, Clapperboard, X } from 'lucide-react';
 import { Movie } from '@/lib/types';
 import { getTrailerEmbedUrl } from '@/lib/movie-utils';
@@ -18,6 +19,7 @@ export default function MovieDetailActions({
   movie,
   firstEpisodeSlug,
 }: MovieDetailActionsProps) {
+  const router = useRouter();
   const { isFavorite, toggleFavorite, watchHistory } = useAuth();
   const [copied, setCopied] = useState(false);
   const [ratingModalOpen, setRatingModalOpen] = useState(false);
@@ -148,6 +150,12 @@ export default function MovieDetailActions({
         movieId={movie._id}
         movieSlug={movie.slug}
         movieName={movie.name}
+        onSuccess={() => {
+          router.refresh();
+          window.dispatchEvent(
+            new CustomEvent('movie-ratings-updated', { detail: { movieId: movie._id } })
+          );
+        }}
       />
 
       {/* Playlist Modal */}

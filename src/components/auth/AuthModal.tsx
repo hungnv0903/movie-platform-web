@@ -218,7 +218,7 @@ export default function AuthModal() {
           {authModalTab === 'register' && (
             <div className="flex flex-col gap-1">
               <label className="text-xs font-semibold text-outline" htmlFor="auth-username">
-                Tên hiển thị
+                Tên đăng nhập
               </label>
               <div className="flex items-center h-11 px-3.5 rounded-xl bg-surface-container border border-surface-variant/40 focus-within:border-primary-container">
                 <User className="w-4 h-4 text-outline mr-2.5" />
@@ -227,7 +227,7 @@ export default function AuthModal() {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Nhập tên của bạn"
+                  placeholder="vd: nguyenvana"
                   className="w-full bg-transparent border-none outline-none text-sm text-on-surface"
                 />
               </div>
