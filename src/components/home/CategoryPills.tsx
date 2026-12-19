@@ -23,11 +23,14 @@ export default function CategoryPills({ categories = [] }: CategoryPillsProps) {
 
   const dynamicPills =
     categories.length > 0
-      ? categories.slice(0, 7).map((c) => ({
-          name: c.name,
-          slug: c.slug,
-          href: `/the-loai/${c.slug}`,
-        }))
+      ? categories
+          .filter((c) => c.slug && c.slug !== 'all' && c.slug !== 'chieu-rap')
+          .slice(0, 7)
+          .map((c) => ({
+            name: c.name,
+            slug: c.slug,
+            href: `/the-loai/${c.slug}`,
+          }))
       : FALLBACK_PILLS;
 
   const pills = [
