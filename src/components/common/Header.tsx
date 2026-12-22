@@ -64,6 +64,7 @@ const DEFAULT_CATEGORIES: Category[] = [
   { _id: '19', name: 'Bí Ẩn', slug: 'bi-an' },
   { _id: '20', name: 'Học Đường', slug: 'hoc-duong' },
   { _id: '21', name: 'Hoạt Hình', slug: 'hoat-hinh' },
+  { _id: '22', name: 'Chiếu Rạp', slug: 'chieu-rap' },
 ];
 
 const DEFAULT_COUNTRIES: Country[] = [
@@ -234,6 +235,7 @@ export default function Header() {
   const navLinks = [
     { label: 'Phim Lẻ', href: '/danh-sach/phim-le' },
     { label: 'Phim Bộ', href: '/danh-sach/phim-bo' },
+    { label: 'Chiếu Rạp', href: '/danh-sach/chieu-rap' },
     { label: 'Hoạt Hình', href: '/danh-sach/hoat-hinh' },
   ];
 
@@ -319,7 +321,7 @@ export default function Header() {
                       {categories.map((cat) => (
                         <Link
                           key={cat.slug}
-                          href={`/the-loai/${cat.slug}`}
+                          href={cat.slug === 'chieu-rap' ? '/danh-sach/chieu-rap' : `/the-loai/${cat.slug}`}
                           onClick={() => setCategoryDropdownOpen(false)}
                           className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-primary-container/20 hover:text-primary transition-colors truncate"
                         >
@@ -697,7 +699,7 @@ export default function Header() {
                 {categories.map((c) => (
                   <Link
                     key={c.slug}
-                    href={`/the-loai/${c.slug}`}
+                    href={c.slug === 'chieu-rap' ? '/danh-sach/chieu-rap' : `/the-loai/${c.slug}`}
                     onClick={() => setMobileMenuOpen(false)}
                     className="px-2.5 py-1 text-xs text-slate-300 hover:text-primary truncate"
                   >

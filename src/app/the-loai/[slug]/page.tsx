@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getMovies, getCategories, getCountries } from '@/lib/api';
 import MovieCard from '@/components/common/MovieCard';
@@ -38,6 +39,9 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
 export default async function CategoryPage({ params, searchParams }: CategoryPageProps) {
   const { slug } = await params;
+  if (slug === 'chieu-rap') {
+    redirect('/danh-sach/chieu-rap');
+  }
   const { page: pageStr, country, year: yearStr, sort } = await searchParams;
   const page = Number(pageStr) || 1;
   const year = yearStr ? Number(yearStr) : undefined;
