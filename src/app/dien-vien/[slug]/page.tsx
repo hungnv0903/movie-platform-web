@@ -23,12 +23,12 @@ export async function generateMetadata({ params }: ActorDetailPageProps): Promis
   const { slug } = await params;
   try {
     const actor = await getActorBySlug(slug);
-    if (!actor) return { title: 'Không tìm thấy diễn viên - RoPhim' };
+    if (!actor) return { title: 'Không tìm thấy diễn viên - BuPhim' };
 
-    const title = `Diễn viên ${actor.name} - Thông Tin & Phim Mới Nhất | RoPhim`;
+    const title = `Diễn viên ${actor.name} - Thông Tin & Phim Mới Nhất | BuPhim`;
     const description = actor.bio
       ? actor.bio.slice(0, 160)
-      : `Thông tin tiểu sử, hình ảnh và danh sách tất cả các bộ phim của diễn viên ${actor.name} tại RoPhim.`;
+      : `Thông tin tiểu sử, hình ảnh và danh sách tất cả các bộ phim của diễn viên ${actor.name} tại BuPhim.`;
 
     return {
       title,
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: ActorDetailPageProps): Promis
       },
     };
   } catch {
-    return { title: 'Chi tiết diễn viên - RoPhim' };
+    return { title: 'Chi tiết diễn viên - BuPhim' };
   }
 }
 

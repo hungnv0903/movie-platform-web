@@ -65,10 +65,10 @@ export async function generateMetadata({ params }: ListPageProps): Promise<Metad
   const { type } = await params;
   const info = TYPE_TITLES[type] || {
     title: 'Danh Sách Phim',
-    subtitle: 'Khám phá kho phim đa dạng tại RoPhim',
+    subtitle: 'Khám phá kho phim đa dạng tại BuPhim',
   };
   return {
-    title: `${info.title} - Xem Phim Online HD | RoPhim`,
+    title: `${info.title} - Xem Phim Online HD | BuPhim`,
     description: info.subtitle,
   };
 }
@@ -100,7 +100,7 @@ export default async function ListPage({ params, searchParams }: ListPageProps) 
   const movies = res.items || [];
   const totalPages = res.totalPages || Math.ceil((res.total || 0) / 24) || 1;
   const currentTitle = typeConfig?.title || 'Danh Sách Phim';
-  const currentSubtitle = typeConfig?.subtitle || 'Khám phá kho phim đa dạng tại RoPhim';
+  const currentSubtitle = typeConfig?.subtitle || 'Khám phá kho phim đa dạng tại BuPhim';
   const basePath = `/danh-sach/${type}`;
   const filterState = { year: yearStr, sort: activeSort, category, country };
 

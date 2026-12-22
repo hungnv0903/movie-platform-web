@@ -175,7 +175,7 @@ export default function AuthModal() {
           <p className="text-xs text-outline">
             {authModalTab === 'login'
               ? 'Đăng nhập để lưu tiến độ xem và đồng bộ phim yêu thích'
-              : 'Trải nghiệm kho phim rạp chất lượng cao cùng RoPhim'}
+              : 'Trải nghiệm kho phim rạp chất lượng cao cùng BuPhim'}
           </p>
         </div>
 

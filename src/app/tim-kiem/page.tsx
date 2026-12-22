@@ -36,8 +36,8 @@ export async function generateMetadata({ searchParams }: SearchPageProps): Promi
   const { keyword, q } = await searchParams;
   const term = (keyword || q || '').trim();
   return {
-    title: term ? `Kết quả tìm kiếm cho "${term}" | RoPhim` : 'Tìm kiếm phim - RoPhim',
-    description: 'Tìm kiếm phim nhanh chóng theo tên phim, diễn viên tại RoPhim.',
+    title: term ? `Kết quả tìm kiếm cho "${term}" | BuPhim` : 'Tìm kiếm phim - BuPhim',
+    description: 'Tìm kiếm phim nhanh chóng theo tên phim, diễn viên tại BuPhim.',
   };
 }
 

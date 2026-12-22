@@ -88,7 +88,7 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
           {/* Top Badges */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-primary-container/30 text-primary text-[11px] font-bold uppercase tracking-wider backdrop-blur-md border border-primary-container/30">
-              Phim Đề Cử RoPhim
+              Phim Đề Cử BuPhim
             </span>
             <span
               className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
@@ -120,7 +120,7 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
             <p className="text-xs sm:text-sm text-on-surface-variant line-clamp-3 leading-relaxed max-w-lg mt-1.5 sm:mt-2">
               {currentMovie.content
                 ? currentMovie.content.replace(/<[^>]+>/g, '')
-                : currentMovie.description || 'Xem phim trực tuyến chất lượng cao tại RoPhim.'}
+                : currentMovie.description || 'Xem phim trực tuyến chất lượng cao tại BuPhim.'}
             </p>
           </div>
 

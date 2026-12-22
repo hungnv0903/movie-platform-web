@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: WatchPageProps): Promise<Meta
   const { slug, episode } = await params;
   try {
     const movie = await getMovieBySlug(slug);
-    if (!movie) return { title: 'Xem phim - RoPhim' };
+    if (!movie) return { title: 'Xem phim - BuPhim' };
     const servers: ServerEpisode[] = movie.episodes || [];
     const maxEpisodes = Math.max(0, ...servers.map((s) => s.server_data?.length || 0));
     const isSingle = maxEpisodes <= 1;
@@ -28,14 +28,14 @@ export async function generateMetadata({ params }: WatchPageProps): Promise<Meta
       .trim();
     return {
       title: isSingle
-        ? `Xem phim ${cleanName} - ${movie.quality || 'HD'} | RoPhim`
-        : `Xem phim ${cleanName} - ${episode.toUpperCase()} | RoPhim`,
+        ? `Xem phim ${cleanName} - ${movie.quality || 'HD'} | BuPhim`
+        : `Xem phim ${cleanName} - ${episode.toUpperCase()} | BuPhim`,
       description: isSingle
-        ? `Đang phát ${cleanName}. Xem phim trực tuyến tốc độ cao tại RoPhim.`
-        : `Đang phát ${cleanName} tập ${episode}. Xem phim trực tuyến tốc độ cao tại RoPhim.`,
+        ? `Đang phát ${cleanName}. Xem phim trực tuyến tốc độ cao tại BuPhim.`
+        : `Đang phát ${cleanName} tập ${episode}. Xem phim trực tuyến tốc độ cao tại BuPhim.`,
     };
   } catch {
-    return { title: 'Xem phim - RoPhim' };
+    return { title: 'Xem phim - BuPhim' };
   }
 }
 

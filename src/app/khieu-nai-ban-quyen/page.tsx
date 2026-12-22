@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Scale, Mail } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Khiếu Nại Bản Quyền (DMCA) | RoPhim',
-  description: 'Quy trình gửi yêu cầu xử lý bản quyền (DMCA) trên nền tảng RoPhim.',
+  title: 'Khiếu Nại Bản Quyền (DMCA) | BuPhim',
+  description: 'Quy trình gửi yêu cầu xử lý bản quyền (DMCA) trên nền tảng BuPhim.',
 };
 
 export default function DmcaPage() {
@@ -17,13 +17,13 @@ export default function DmcaPage() {
         </div>
         <h1 className="text-3xl font-black text-on-surface">Khiếu Nại Bản Quyền (DMCA)</h1>
         <p className="text-sm text-outline">
-          RoPhim tôn trọng quyền sở hữu trí tuệ và sẵn sàng phối hợp xử lý các yêu cầu hợp lệ.
+          BuPhim tôn trọng quyền sở hữu trí tuệ và sẵn sàng phối hợp xử lý các yêu cầu hợp lệ.
         </p>
       </div>
 
       <div className="glass-panel rounded-2xl p-6 sm:p-8 space-y-6 text-sm text-on-surface-variant leading-relaxed">
         <p>
-          Nếu bạn là chủ sở hữu bản quyền hoặc đại diện hợp pháp và nhận thấy nội dung trên RoPhim vi phạm quyền sở hữu trí tuệ của mình, vui lòng gửi thông báo kèm theo:
+          Nếu bạn là chủ sở hữu bản quyền hoặc đại diện hợp pháp và nhận thấy nội dung trên BuPhim vi phạm quyền sở hữu trí tuệ của mình, vui lòng gửi thông báo kèm theo:
         </p>
         <ul className="list-disc pl-5 space-y-2">
           <li>Đường dẫn (URL) cụ thể của trang hoặc nội dung cần xem xét.</li>
@@ -35,8 +35,8 @@ export default function DmcaPage() {
           <Mail className="w-5 h-5 text-secondary shrink-0" />
           <div>
             <p className="text-xs text-outline">Email tiếp nhận yêu cầu bản quyền:</p>
-            <a href="mailto:support@rophim.live" className="text-sm font-bold text-primary hover:underline">
-              support@rophim.live
+            <a href="mailto:support@buphim.vercel.app" className="text-sm font-bold text-primary hover:underline">
+              support@buphim.vercel.app
             </a>
           </div>
         </div>

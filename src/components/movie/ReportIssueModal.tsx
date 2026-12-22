@@ -163,7 +163,7 @@ export default function ReportIssueModal({
               </div>
               <h4 className="text-base font-bold text-white">Gửi báo cáo thành công!</h4>
               <p className="text-xs text-slate-400 max-w-sm">
-                Cảm ơn bạn đã đóng góp phản hồi. Đội ngũ kỹ thuật của RoPhim sẽ kiểm tra và khắc phục sự cố trong thời gian sớm nhất.
+                Cảm ơn bạn đã đóng góp phản hồi. Đội ngũ kỹ thuật của BuPhim sẽ kiểm tra và khắc phục sự cố trong thời gian sớm nhất.
               </p>
             </div>
           ) : (

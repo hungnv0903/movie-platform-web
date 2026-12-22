@@ -11,8 +11,8 @@ interface ActorsPageProps {
 }
 
 export const metadata: Metadata = {
-  title: 'Danh Sách Diễn Viên & Thần Tượng Điện Ảnh | RoPhim',
-  description: 'Khám phá thông tin, tiểu sử và toàn bộ danh sách các bộ phim của các diễn viên, ngôi sao hàng đầu Hàn Quốc, Trung Quốc, Âu Mỹ, Thái Lan tại RoPhim.',
+  title: 'Danh Sách Diễn Viên & Thần Tượng Điện Ảnh | BuPhim',
+  description: 'Khám phá thông tin, tiểu sử và toàn bộ danh sách các bộ phim của các diễn viên, ngôi sao hàng đầu Hàn Quốc, Trung Quốc, Âu Mỹ, Thái Lan tại BuPhim.',
 };
 
 const POPULAR_NATIONALITIES = [

@@ -31,8 +31,8 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const categoryName = current?.name || slug.replace(/-/g, ' ').toUpperCase();
 
   return {
-    title: `Phim Thể Loại ${categoryName} | RoPhim`,
-    description: `Danh sách phim thuộc thể loại ${categoryName} chất lượng Full HD, 4K Vietsub chọn lọc tại RoPhim.`,
+    title: `Phim Thể Loại ${categoryName} | BuPhim`,
+    description: `Danh sách phim thuộc thể loại ${categoryName} chất lượng Full HD, 4K Vietsub chọn lọc tại BuPhim.`,
   };
 }
 

@@ -26,12 +26,12 @@ export async function generateMetadata({ params }: MovieDetailPageProps): Promis
   const { slug } = await params;
   try {
     const movie = await getMovieBySlug(slug);
-    if (!movie) return { title: 'Không tìm thấy phim - RoPhim' };
+    if (!movie) return { title: 'Không tìm thấy phim - BuPhim' };
 
-    const title = `${movie.name} (${movie.origin_name || ''}) - Xem Phim HD | RoPhim`;
+    const title = `${movie.name} (${movie.origin_name || ''}) - Xem Phim HD | BuPhim`;
     const description = movie.content
       ? movie.content.replace(/<[^>]+>/g, '').slice(0, 160)
-      : `Xem phim ${movie.name} chất lượng cao Full HD, 4K Vietsub miễn phí tại RoPhim.`;
+      : `Xem phim ${movie.name} chất lượng cao Full HD, 4K Vietsub miễn phí tại BuPhim.`;
     const posterUrl = getImageUrl(movie.poster_url || movie.thumb_url);
 
     return {
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: MovieDetailPageProps): Promis
       },
     };
   } catch {
-    return { title: 'Chi tiết phim - RoPhim' };
+    return { title: 'Chi tiết phim - BuPhim' };
   }
 }
 

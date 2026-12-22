@@ -31,8 +31,8 @@ export async function generateMetadata({ params }: CountryPageProps): Promise<Me
   const countryName = current?.name || slug.replace(/-/g, ' ').toUpperCase();
 
   return {
-    title: `Phim ${countryName} - Xem Phim Hay Tuyển Chọn | RoPhim`,
-    description: `Tuyển chọn phim điện ảnh, phim bộ ${countryName} chất lượng cao Full HD, 4K Vietsub cập nhật liên tục tại RoPhim.`,
+    title: `Phim ${countryName} - Xem Phim Hay Tuyển Chọn | BuPhim`,
+    description: `Tuyển chọn phim điện ảnh, phim bộ ${countryName} chất lượng cao Full HD, 4K Vietsub cập nhật liên tục tại BuPhim.`,
   };
 }
 

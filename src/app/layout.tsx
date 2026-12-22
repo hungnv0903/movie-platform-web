@@ -15,12 +15,12 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'RoPhim - Xem Phim Hay Chuẩn HD, 4K Vietsub | Phim Hay Cả Rổ',
+  title: 'BuPhim - Xem Phim Hay Chuẩn HD, 4K Vietsub | Bú Phim Cả Ngày',
   description: 'Trang web xem phim trực tuyến miễn phí tốc độ cao, cập nhật phim mới, phim chiếu rạp, phim bộ, anime vietsub chất lượng 4K chuẩn rạp.',
-  keywords: ['xem phim', 'phim moi', 'phim hay', 'phim le', 'phim bo', 'anime', 'rophim'],
-  authors: [{ name: 'RoPhim Team' }],
+  keywords: ['xem phim', 'phim moi', 'phim hay', 'phim le', 'phim bo', 'anime', 'buphim'],
+  authors: [{ name: 'BuPhim Team' }],
   openGraph: {
-    title: 'RoPhim - Xem Phim Hay Chuẩn HD, 4K Vietsub',
+    title: 'BuPhim - Xem Phim Hay Chuẩn HD, 4K Vietsub',
     description: 'Kho phim khổng lồ cập nhật liên tục mỗi ngày, phát video mượt mà không quảng cáo gián đoạn.',
     type: 'website',
     locale: 'vi_VN',

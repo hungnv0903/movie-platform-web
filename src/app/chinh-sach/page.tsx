@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Shield } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Chính Sách Bảo Mật | RoPhim',
-  description: 'Thông tin về cách RoPhim thu thập, sử dụng và bảo vệ dữ liệu người dùng.',
+  title: 'Chính Sách Bảo Mật | BuPhim',
+  description: 'Thông tin về cách BuPhim thu thập, sử dụng và bảo vệ dữ liệu người dùng.',
 };
 
 export default function PrivacyPage() {
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         </div>
         <h1 className="text-3xl font-black text-on-surface">Chính Sách Bảo Mật</h1>
         <p className="text-sm text-outline">
-          Cam kết tôn trọng và bảo vệ thông tin cá nhân của người dùng RoPhim.
+          Cam kết tôn trọng và bảo vệ thông tin cá nhân của người dùng BuPhim.
         </p>
       </div>
 
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-white">2. Cookie và phiên đăng nhập</h2>
           <p>
-            RoPhim sử dụng cookie bảo mật (`httpOnly`) và bộ nhớ trình duyệt để duy trì trạng thái đăng nhập, lưu vị trí phát video và tùy chọn tự chuyển tập.
+            BuPhim sử dụng cookie bảo mật (`httpOnly`) và bộ nhớ trình duyệt để duy trì trạng thái đăng nhập, lưu vị trí phát video và tùy chọn tự chuyển tập.
           </p>
         </section>
 

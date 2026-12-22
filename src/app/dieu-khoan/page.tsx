@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Điều Khoản Sử Dụng | RoPhim',
-  description: 'Các điều khoản và quy định sử dụng dịch vụ tại RoPhim.',
+  title: 'Điều Khoản Sử Dụng | BuPhim',
+  description: 'Các điều khoản và quy định sử dụng dịch vụ tại BuPhim.',
 };
 
 export default function TermsPage() {
@@ -17,7 +17,7 @@ export default function TermsPage() {
         </div>
         <h1 className="text-3xl font-black text-on-surface">Điều Khoản Sử Dụng</h1>
         <p className="text-sm text-outline">
-          Vui lòng đọc kỹ các điều khoản trước khi sử dụng nền tảng RoPhim.
+          Vui lòng đọc kỹ các điều khoản trước khi sử dụng nền tảng BuPhim.
         </p>
       </div>
 
@@ -25,7 +25,7 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-white">1. Chấp nhận điều khoản</h2>
           <p>
-            Khi truy cập và sử dụng RoPhim, bạn đồng ý tuân thủ các điều khoản sử dụng này cùng các chính sách liên quan của hệ thống.
+            Khi truy cập và sử dụng BuPhim, bạn đồng ý tuân thủ các điều khoản sử dụng này cùng các chính sách liên quan của hệ thống.
           </p>
         </section>
 
@@ -46,7 +46,7 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-white">4. Thay đổi điều khoản</h2>
           <p>
-            RoPhim có thể cập nhật điều khoản này định kỳ để phù hợp với hoạt động vận hành và quy định hiện hành.
+            BuPhim có thể cập nhật điều khoản này định kỳ để phù hợp với hoạt động vận hành và quy định hiện hành.
           </p>
         </section>
       </div>

@@ -15,10 +15,10 @@ export default function Footer() {
               </div>
               <div className="flex flex-col">
                 <span className="text-xl font-extrabold tracking-tight text-on-surface flex items-center gap-0.5">
-                  Ro<span className="text-primary">Phim</span>
+                  Bu<span className="text-primary">Phim</span>
                 </span>
                 <span className="text-[10px] text-outline tracking-wider uppercase font-semibold">
-                  Phim hay cả rổ
+                  Bú phim cả ngày
                 </span>
               </div>
             </Link>
@@ -61,7 +61,7 @@ export default function Footer() {
               <Link href="/dieu-khoan" className="hover:text-primary transition-colors">Điều Khoản Sử Dụng</Link>
               <Link href="/chinh-sach" className="hover:text-primary transition-colors">Chính Sách Bảo Mật</Link>
               <Link href="/khieu-nai-ban-quyen" className="hover:text-primary transition-colors">Bản Quyền (DMCA)</Link>
-              <a href="mailto:support@rophim.live" className="hover:text-secondary transition-colors flex items-center gap-1">
+              <a href="mailto:support@buphim.vercel.app" className="hover:text-secondary transition-colors flex items-center gap-1">
                 <Mail className="w-3.5 h-3.5" />
                 <span>Liên Hệ Hỗ Trợ</span>
               </a>
@@ -71,7 +71,7 @@ export default function Footer() {
 
         {/* Bottom Disclaimer */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-outline/70">
-          <p>© 2026 RoPhim. All rights reserved. Made with <Heart className="inline w-3 h-3 text-tertiary" /> for movie lovers.</p>
+          <p>© 2026 BuPhim. All rights reserved. Made with <Heart className="inline w-3 h-3 text-tertiary" /> for movie lovers.</p>
           <p className="text-center sm:text-right max-w-md">
             Trang web phục vụ mục đích giải trí, dữ liệu được tổng hợp tự động từ internet.
           </p>

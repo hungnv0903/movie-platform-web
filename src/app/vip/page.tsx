@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Crown, CheckCircle2, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Thành Viên RoPhim | RoPhim',
-  description: 'Thông tin về tính năng thành viên và gói VIP trên RoPhim.',
+  title: 'Thành Viên BuPhim | BuPhim',
+  description: 'Thông tin về tính năng thành viên và gói VIP trên BuPhim.',
 };
 
 const FEATURES = [
@@ -20,10 +20,10 @@ export default function VipPage() {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
           <Crown className="w-4 h-4 fill-current" />
-          <span>RoPhim VIP PRO</span>
+          <span>BuPhim VIP PRO</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-on-surface">
-          Trải Nghiệm Thành Viên RoPhim
+          Trải Nghiệm Thành Viên BuPhim
         </h1>
         <p className="text-sm text-outline max-w-xl mx-auto">
           Tính năng nâng cấp gói VIP đang trong quá trình hoàn thiện. Hiện tại bạn có thể đăng ký tài khoản miễn phí để sử dụng đầy đủ các tiện ích cá nhân hóa dưới đây.

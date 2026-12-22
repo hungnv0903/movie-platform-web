@@ -254,10 +254,10 @@ export default function Header() {
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-extrabold tracking-tight text-on-surface flex items-center gap-0.5">
-                Ro<span className="text-primary">Phim</span>
+                Bu<span className="text-primary">Phim</span>
               </span>
               <span className="text-[10px] text-outline tracking-wider uppercase font-semibold">
-                Phim hay cả rổ
+                Bú phim cả ngày
               </span>
             </div>
           </Link>
