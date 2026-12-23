@@ -56,13 +56,13 @@ export default function MovieDetailActions({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2.5">
         {/* Primary Play Button */}
         <Link
           href={watchUrl}
-          className="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container via-inverse-primary to-primary-container text-[#0b0f10] font-black text-sm tracking-wide shadow-[0_0_24px_rgba(160,120,255,0.45)] hover:shadow-[0_0_32px_rgba(160,120,255,0.65)] hover:scale-105 active:scale-95 transition-all duration-300"
+          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container via-inverse-primary to-primary-container text-[#0b0f10] font-black text-sm tracking-wide shadow-[0_0_24px_rgba(160,120,255,0.45)] hover:shadow-[0_0_32px_rgba(160,120,255,0.65)] hover:scale-[1.03] active:scale-95 transition-all duration-300"
         >
-          <Play className="w-5 h-5 fill-current" />
+          <Play className="w-4 h-4 fill-current" />
           <span>{historyItem ? `Xem tiếp (${historyItem.episodeName || 'Tập gần nhất'})` : 'Xem Ngay'}</span>
         </Link>
 
@@ -71,7 +71,7 @@ export default function MovieDetailActions({
           <button
             type="button"
             onClick={() => setTrailerOpen(true)}
-            className="flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-rose-400 transition-colors text-sm font-semibold border border-surface-variant/40"
+            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-rose-400 transition-colors text-xs sm:text-sm font-semibold border border-surface-variant/40"
           >
             <Clapperboard className="w-4 h-4 text-rose-400" />
             <span>Trailer</span>
@@ -82,7 +82,7 @@ export default function MovieDetailActions({
         <button
           type="button"
           onClick={() => void toggleFavorite(movie.slug, movie._id)}
-          className={`flex items-center gap-2 px-4 py-3 rounded-xl transition-all duration-200 text-sm font-semibold border ${
+          className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl transition-all duration-200 text-xs sm:text-sm font-semibold border ${
             fav
               ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-[0_0_16px_rgba(244,63,94,0.3)]'
               : 'bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-tertiary border-surface-variant/40'
@@ -93,24 +93,25 @@ export default function MovieDetailActions({
               fav ? 'fill-rose-400 text-rose-400' : 'text-tertiary'
             }`}
           />
-          <span>{fav ? 'Đã yêu thích' : 'Yêu thích'}</span>
+          <span>{fav ? 'Đã thích' : 'Yêu thích'}</span>
         </button>
 
         {/* Add to Playlist Button */}
         <button
           type="button"
+          title="Thêm vào danh sách"
           onClick={() => setPlaylistModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-primary transition-colors text-sm font-semibold border border-surface-variant/40"
+          className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-primary transition-colors text-xs sm:text-sm font-semibold border border-surface-variant/40"
         >
           <BookmarkPlus className="w-4 h-4 text-primary" />
-          <span>Thêm vào danh sách</span>
+          <span>Danh sách</span>
         </button>
 
         {/* Rating Button */}
         <button
           type="button"
           onClick={() => setRatingModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-amber-400 transition-colors text-sm font-semibold border border-surface-variant/40"
+          className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-amber-400 transition-colors text-xs sm:text-sm font-semibold border border-surface-variant/40"
         >
           <Star className="w-4 h-4 text-amber-400" />
           <span>Đánh giá</span>
@@ -120,12 +121,12 @@ export default function MovieDetailActions({
         <button
           type="button"
           onClick={() => void handleShare()}
-          className="relative flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-secondary transition-colors text-sm font-semibold border border-surface-variant/40"
+          className="relative flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-secondary transition-colors text-xs sm:text-sm font-semibold border border-surface-variant/40"
         >
           {copied ? (
             <>
               <Check className="w-4 h-4 text-emerald-400" />
-              <span className="text-emerald-400 font-bold">Đã sao chép!</span>
+              <span className="text-emerald-400 font-bold">Đã chép!</span>
             </>
           ) : (
             <>
@@ -136,7 +137,7 @@ export default function MovieDetailActions({
         </button>
 
         {historyItem && (
-          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-outline border border-surface-variant/30">
+          <div className="ml-auto hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-outline border border-surface-variant/30">
             <Sparkles className="w-3.5 h-3.5 text-secondary" />
             <span>Đã xem {historyItem.progressPercent}%</span>
           </div>

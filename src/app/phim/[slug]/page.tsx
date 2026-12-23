@@ -107,128 +107,135 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
       </div>
 
       {/* Main Content Container */}
-      <div className="w-full px-4 sm:px-8 lg:px-10 -mt-28 sm:-mt-36 lg:-mt-48 relative z-10">
-        {/* Top Action Ribbon */}
-        <div className="flex flex-wrap items-center justify-between gap-4 glass-panel p-4 rounded-2xl mb-8 shadow-[0_16px_40px_rgba(0,0,0,0.6)]">
-          <MovieDetailActions movie={movie} firstEpisodeSlug={firstEpisode?.slug} />
-
-          <div className="flex items-center gap-2 ml-auto text-sm">
-            {hasRealRating ? (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-lowest/90 font-bold text-amber-400 border border-amber-400/20 shadow-sm">
-                <Star className="w-4 h-4 fill-amber-400" />
-                <span>{ratingSummary.avgRating}</span>
-                <span className="text-outline text-xs font-normal">
-                  /10 ({ratingSummary.totalRatings} đánh giá)
-                </span>
-              </div>
-            ) : (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-lowest/90 text-outline text-xs font-semibold border border-surface-variant/30">
-                <Star className="w-3.5 h-3.5 text-slate-500" />
-                <span>Chưa có đánh giá</span>
-              </div>
-            )}
-          </div>
-        </div>
-
+      <div className="w-full px-4 sm:px-8 lg:px-10 -mt-36 sm:-mt-48 lg:-mt-60 relative z-10">
         {/* 2-Column Info Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: Poster + Metadata */}
+          {/* Left Column: Poster + Metadata + Integrated Actions */}
           <div className="lg:col-span-8 flex flex-col gap-8">
-            <div className="flex flex-col sm:flex-row gap-6 glass-panel p-6 rounded-2xl">
-              {/* Poster */}
-              <div className="w-48 sm:w-56 shrink-0 mx-auto sm:mx-0">
-                <div className="w-full aspect-[2/3] rounded-xl overflow-hidden shadow-[0_12px_28px_rgba(0,0,0,0.8)] border border-surface-variant/40 bg-surface-container-highest relative">
-                  <SmartImage
-                    src={posterUrl}
-                    alt={movie.name}
-                    fill
-                    sizes="(max-width: 640px) 192px, 224px"
-                    className="object-cover"
-                  />
-                  <span
-                    className={`absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${
-                      badgeInfo.isCam
-                        ? 'bg-amber-400 text-black shadow-[0_0_8px_rgba(251,191,36,0.6)]'
-                        : 'bg-amber-500 text-[#0b0f10]'
-                    }`}
-                  >
-                    {badgeInfo.quality}
-                  </span>
-                  <span className="absolute bottom-2 left-2 right-2 px-2 py-1 rounded bg-surface-container-highest/90 text-center text-xs font-bold text-primary-fixed">
-                    {isSingleMovieType(movie.type)
-                      ? badgeInfo.isCam
-                        ? 'Bản CAM'
-                        : 'Bản Chuẩn'
-                      : badgeInfo.text}
-                  </span>
+            <div className="flex flex-col gap-6 glass-panel p-6 sm:p-7 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+              <div className="flex flex-col sm:flex-row gap-6">
+                {/* Poster */}
+                <div className="w-48 sm:w-56 shrink-0 mx-auto sm:mx-0">
+                  <div className="w-full aspect-[2/3] rounded-xl overflow-hidden shadow-[0_12px_28px_rgba(0,0,0,0.8)] border border-surface-variant/40 bg-surface-container-highest relative">
+                    <SmartImage
+                      src={posterUrl}
+                      alt={movie.name}
+                      fill
+                      sizes="(max-width: 640px) 192px, 224px"
+                      className="object-cover"
+                    />
+                    <span
+                      className={`absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${
+                        badgeInfo.isCam
+                          ? 'bg-amber-400 text-black shadow-[0_0_8px_rgba(251,191,36,0.6)]'
+                          : 'bg-amber-500 text-[#0b0f10]'
+                      }`}
+                    >
+                      {badgeInfo.quality}
+                    </span>
+                    <span className="absolute bottom-2 left-2 right-2 px-2 py-1 rounded bg-surface-container-highest/90 text-center text-xs font-bold text-primary-fixed">
+                      {isSingleMovieType(movie.type)
+                        ? badgeInfo.isCam
+                          ? 'Bản CAM'
+                          : 'Bản Chuẩn'
+                        : badgeInfo.text}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Movie Metadata Details */}
+                <div className="flex flex-col gap-3 flex-1 min-w-0">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <h1 className="text-2xl sm:text-3xl font-black text-on-surface">{movie.name}</h1>
+                      {movie.origin_name && (
+                        <h2 className="text-base text-primary font-medium mt-1">
+                          {movie.origin_name} {movie.year ? `(${movie.year})` : ''}
+                        </h2>
+                      )}
+                    </div>
+
+                    {/* Rating Badge */}
+                    <div className="shrink-0 text-sm">
+                      {hasRealRating ? (
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-lowest/90 font-bold text-amber-400 border border-amber-400/20 shadow-sm">
+                          <Star className="w-4 h-4 fill-amber-400" />
+                          <span>{ratingSummary.avgRating}</span>
+                          <span className="text-outline text-xs font-normal">
+                            /10 ({ratingSummary.totalRatings})
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-lowest/90 text-outline text-xs font-semibold border border-surface-variant/30">
+                          <Star className="w-3.5 h-3.5 text-slate-500" />
+                          <span>Chưa có đánh giá</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-outline pt-1">
+                    {movie.year && (
+                      <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container">
+                        <Calendar className="w-3.5 h-3.5 text-secondary" />
+                        {movie.year}
+                      </span>
+                    )}
+                    {movie.time && /\d/.test(movie.time) && (
+                      <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container">
+                        <Clock className="w-3.5 h-3.5 text-tertiary" />
+                        {movie.time}
+                      </span>
+                    )}
+                    <span className="px-2.5 py-1 rounded-lg bg-surface-container text-primary font-semibold">
+                      {movie.lang || 'Vietsub'}
+                    </span>
+                  </div>
+
+                  {/* Categories */}
+                  {Array.isArray(movie.category) && movie.category.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {movie.category.map((cat: Category | string) => {
+                        const name = typeof cat === 'object' ? cat.name : cat;
+                        const cSlug = typeof cat === 'object' ? cat.slug : cat;
+                        return (
+                          <Link
+                            key={cSlug}
+                            href={`/the-loai/${cSlug}`}
+                            className="px-2.5 py-1 rounded-md bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-primary transition-colors border border-surface-variant/30"
+                          >
+                            {name}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Director */}
+                  {movie.director && movie.director.length > 0 && (
+                    <div className="text-xs text-outline pt-1">
+                      <span className="font-bold text-on-surface">Đạo diễn: </span>
+                      {movie.director.join(', ')}
+                    </div>
+                  )}
+
+                  {/* Sanitized Movie Synopsis */}
+                  <div className="pt-2.5 flex flex-col gap-1.5 border-t border-surface-variant/30 mt-1">
+                    <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
+                      <span className="w-1 h-3.5 rounded-full bg-primary inline-block" />
+                      Nội dung phim
+                    </span>
+                    <div
+                      className="text-xs sm:text-sm text-on-surface-variant leading-relaxed space-y-2"
+                      dangerouslySetInnerHTML={{ __html: safeSynopsis }}
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Movie Metadata Details */}
-              <div className="flex flex-col gap-3 flex-1">
-                <h1 className="text-2xl sm:text-3xl font-black text-on-surface">{movie.name}</h1>
-                {movie.origin_name && (
-                  <h2 className="text-base text-primary font-medium">
-                    {movie.origin_name} {movie.year ? `(${movie.year})` : ''}
-                  </h2>
-                )}
-
-                <div className="flex flex-wrap items-center gap-2 text-xs text-outline pt-1">
-                  {movie.year && (
-                    <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container">
-                      <Calendar className="w-3.5 h-3.5 text-secondary" />
-                      {movie.year}
-                    </span>
-                  )}
-                  {movie.time && /\d/.test(movie.time) && (
-                    <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container">
-                      <Clock className="w-3.5 h-3.5 text-tertiary" />
-                      {movie.time}
-                    </span>
-                  )}
-                  <span className="px-2.5 py-1 rounded-lg bg-surface-container text-primary font-semibold">
-                    {movie.lang || 'Vietsub'}
-                  </span>
-                </div>
-
-                {/* Categories */}
-                {Array.isArray(movie.category) && movie.category.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {movie.category.map((cat: Category | string) => {
-                      const name = typeof cat === 'object' ? cat.name : cat;
-                      const cSlug = typeof cat === 'object' ? cat.slug : cat;
-                      return (
-                        <Link
-                          key={cSlug}
-                          href={`/the-loai/${cSlug}`}
-                          className="px-2.5 py-1 rounded-md bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-primary transition-colors border border-surface-variant/30"
-                        >
-                          {name}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Director */}
-                {movie.director && movie.director.length > 0 && (
-                  <div className="text-xs text-outline pt-1">
-                    <span className="font-bold text-on-surface">Đạo diễn: </span>
-                    {movie.director.join(', ')}
-                  </div>
-                )}
-
-                {/* Sanitized Movie Synopsis */}
-                <div className="pt-2.5 flex flex-col gap-1.5 border-t border-surface-variant/30 mt-1">
-                  <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
-                    <span className="w-1 h-3.5 rounded-full bg-primary inline-block" />
-                    Nội dung phim
-                  </span>
-                  <div
-                    className="text-xs sm:text-sm text-on-surface-variant leading-relaxed space-y-2"
-                    dangerouslySetInnerHTML={{ __html: safeSynopsis }}
-                  />
-                </div>
+              {/* Integrated Action Bar */}
+              <div className="pt-5 border-t border-surface-variant/30">
+                <MovieDetailActions movie={movie} firstEpisodeSlug={firstEpisode?.slug} />
               </div>
             </div>
 
