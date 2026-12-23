@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import SmartImage from '@/components/common/SmartImage';
 import {
   MessageSquare,
@@ -81,6 +81,16 @@ export default function DiscussionComments({
   const [replySpoiler, setReplySpoiler] = useState(false);
   const [submittingReply, setSubmittingReply] = useState(false);
   const [isSpoiler, setIsSpoiler] = useState(false);
+  const replyInputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (!replyTo) return;
+    const el = replyInputRef.current;
+    if (!el) return;
+    el.focus();
+    const len = el.value.length;
+    el.setSelectionRange(len, len);
+  }, [replyTo]);
   const [submittingComment, setSubmittingComment] = useState(false);
   const [commentError, setCommentError] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -447,8 +457,8 @@ export default function DiscussionComments({
 
                     <div className="flex-1 min-w-0 rounded-2xl bg-surface-container-lowest/90 border border-primary/40 px-3 py-2">
                       <textarea
+                        ref={replyInputRef}
                         rows={2}
-                        autoFocus
                         value={replyContent}
                         onChange={(e) => setReplyContent(e.target.value.slice(0, 1000))}
                         onKeyDown={(e) => {
