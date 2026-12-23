@@ -81,13 +81,19 @@ export async function refreshAccessTokenApi(): Promise<string | null> {
       const res = await fetch(`${API_BASE_URL}/auth/refresh`, {
         method: 'POST',
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Auth-Client': 'web',
+        },
       });
       if (!res.ok) return null;
       const data = (await res.json()) as { access_token?: string };
       if (data?.access_token) {
         if (typeof window !== 'undefined') {
           localStorage.setItem('rophim_access_token', data.access_token);
+          window.dispatchEvent(
+            new CustomEvent('rophim:token-refreshed', { detail: data.access_token })
+          );
         }
         return data.access_token;
       }
@@ -139,6 +145,7 @@ export async function authFetchApi<T>(
   const buildHeaders = (bearer?: string | null): Record<string, string> => {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
+      'X-Auth-Client': 'web',
       ...(options?.headers as Record<string, string> | undefined),
     };
     if (bearer) {
@@ -306,7 +313,10 @@ export async function logoutApi(): Promise<void> {
   await fetch(`${API_BASE_URL}/auth/logout`, {
     method: 'POST',
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Auth-Client': 'web',
+    },
   }).catch(() => {});
 }
 

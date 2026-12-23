@@ -211,11 +211,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const handleExpired = () => {
       clearAuthStorage();
     };
+    const handleRefreshed = (ev: Event) => {
+      const nextToken = (ev as CustomEvent<string>).detail;
+      if (nextToken) {
+        setToken(nextToken);
+      }
+    };
     window.addEventListener('rophim:auth-expired', handleExpired);
+    window.addEventListener('rophim:token-refreshed', handleRefreshed);
 
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener('rophim:auth-expired', handleExpired);
+      window.removeEventListener('rophim:token-refreshed', handleRefreshed);
     };
   }, [syncServerUserData, clearAuthStorage]);
 
@@ -259,7 +267,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const res = await fetch(`${API_BASE_URL}/auth/login`, {
           method: 'POST',
           credentials: 'include',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Auth-Client': 'web',
+          },
           body: JSON.stringify({ email, password }),
         });
 
@@ -286,7 +297,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const res = await fetch(`${API_BASE_URL}/auth/register`, {
           method: 'POST',
           credentials: 'include',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Auth-Client': 'web',
+          },
           body: JSON.stringify({ username, email, password }),
         });
 
