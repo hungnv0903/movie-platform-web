@@ -7,58 +7,62 @@ export default function MovieDetailLoading() {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(16,20,21,1)_0%,rgba(16,20,21,0.4)_15%,transparent_35%)]" />
       </div>
 
-      {/* Main Content Container (matches -mt-28 sm:-mt-36 lg:-mt-48) */}
-      <div className="w-full px-4 sm:px-8 lg:px-10 -mt-28 sm:-mt-36 lg:-mt-48 relative z-10">
-        {/* Top Action Ribbon */}
-        <div className="flex flex-wrap items-center justify-between gap-4 glass-panel p-4 rounded-2xl mb-8 shadow-[0_16px_40px_rgba(0,0,0,0.6)]">
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <div className="h-11 w-36 rounded-xl bg-primary-container/35" />
-            <div className="h-11 w-24 rounded-xl bg-surface-container-high" />
-            <div className="h-11 w-28 rounded-xl bg-surface-container-high" />
-            <div className="h-11 w-28 rounded-xl bg-surface-container-high hidden sm:block" />
-            <div className="h-11 w-24 rounded-xl bg-surface-container-high hidden sm:block" />
-            <div className="h-11 w-24 rounded-xl bg-surface-container-high hidden md:block" />
-          </div>
-          <div className="h-9 w-40 rounded-xl bg-surface-container-lowest/90 border border-surface-variant/30 ml-auto" />
-        </div>
-
+      {/* Main Content Container (matches -mt-36 sm:-mt-48 lg:-mt-60) */}
+      <div className="w-full px-4 sm:px-8 lg:px-10 -mt-36 sm:-mt-48 lg:-mt-60 relative z-10">
         {/* 2-Column Info Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: Poster + Metadata + Episodes + Comments */}
+          {/* Left Column: Poster + Metadata + Integrated Actions + Episodes + Comments */}
           <div className="lg:col-span-8 flex flex-col gap-8">
-            {/* Poster + Metadata Card */}
-            <div className="flex flex-col sm:flex-row gap-6 glass-panel p-6 rounded-2xl">
-              <div className="w-48 sm:w-56 shrink-0 mx-auto sm:mx-0">
-                <div className="w-full aspect-[2/3] rounded-xl bg-surface-container-highest border border-surface-variant/40" />
+            {/* Poster + Metadata + Action Bar Card */}
+            <div className="flex flex-col gap-6 glass-panel p-6 sm:p-7 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+              <div className="flex flex-col sm:flex-row gap-6">
+                <div className="w-48 sm:w-56 shrink-0 mx-auto sm:mx-0">
+                  <div className="w-full aspect-[2/3] rounded-xl bg-surface-container-highest border border-surface-variant/40" />
+                </div>
+
+                <div className="flex flex-col gap-3 flex-1 min-w-0">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="h-9 w-3/4 rounded-xl bg-surface-container-high" />
+                      <div className="h-5 w-1/2 rounded-lg bg-surface-container" />
+                    </div>
+                    <div className="h-9 w-36 rounded-xl bg-surface-container-lowest/90 border border-surface-variant/30 shrink-0" />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <div className="h-7 w-16 rounded-lg bg-surface-container" />
+                    <div className="h-7 w-24 rounded-lg bg-surface-container" />
+                    <div className="h-7 w-20 rounded-lg bg-surface-container" />
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {Array.from({ length: 4 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className="h-7 w-20 rounded-md bg-surface-container border border-surface-variant/30"
+                      />
+                    ))}
+                  </div>
+
+                  <div className="h-4 w-48 rounded bg-surface-container mt-1" />
+
+                  <div className="pt-2.5 flex flex-col gap-2 border-t border-surface-variant/30 mt-1">
+                    <div className="h-4 w-28 rounded bg-surface-container-high" />
+                    <div className="h-4 w-full rounded bg-surface-container" />
+                    <div className="h-4 w-11/12 rounded bg-surface-container" />
+                    <div className="h-4 w-4/5 rounded bg-surface-container" />
+                  </div>
+                </div>
               </div>
 
-              <div className="flex flex-col gap-3 flex-1">
-                <div className="h-9 w-3/4 rounded-xl bg-surface-container-high" />
-                <div className="h-5 w-1/2 rounded-lg bg-surface-container" />
-
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <div className="h-7 w-16 rounded-lg bg-surface-container" />
-                  <div className="h-7 w-24 rounded-lg bg-surface-container" />
-                  <div className="h-7 w-20 rounded-lg bg-surface-container" />
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {Array.from({ length: 4 }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="h-7 w-20 rounded-md bg-surface-container border border-surface-variant/30"
-                    />
-                  ))}
-                </div>
-
-                <div className="h-4 w-48 rounded bg-surface-container mt-1" />
-
-                <div className="pt-2.5 flex flex-col gap-2 border-t border-surface-variant/30 mt-1">
-                  <div className="h-4 w-28 rounded bg-surface-container-high" />
-                  <div className="h-4 w-full rounded bg-surface-container" />
-                  <div className="h-4 w-11/12 rounded bg-surface-container" />
-                  <div className="h-4 w-4/5 rounded bg-surface-container" />
-                </div>
+              {/* Integrated Action Bar Skeleton */}
+              <div className="pt-5 border-t border-surface-variant/30 flex flex-wrap items-center gap-2.5">
+                <div className="h-10 w-32 rounded-xl bg-primary-container/35" />
+                <div className="h-10 w-24 rounded-xl bg-surface-container-high" />
+                <div className="h-10 w-28 rounded-xl bg-surface-container-high" />
+                <div className="h-10 w-24 rounded-xl bg-surface-container-high hidden sm:block" />
+                <div className="h-10 w-24 rounded-xl bg-surface-container-high hidden sm:block" />
+                <div className="h-10 w-24 rounded-xl bg-surface-container-high hidden md:block" />
               </div>
             </div>
 
