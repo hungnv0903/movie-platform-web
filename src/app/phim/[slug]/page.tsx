@@ -9,11 +9,12 @@ import {
   Users,
   Calendar,
   Images,
+  Globe2,
 } from 'lucide-react';
 import { getMovieBySlug, getMovies, getImageUrl, getMovieRatingApi } from '@/lib/api';
 import { getMovieBadgeInfo, isSingleMovieType } from '@/lib/movie-utils';
 import { sanitizeHtml } from '@/lib/sanitize';
-import { Actor, Category, ServerEpisode, EpisodeData } from '@/lib/types';
+import { Actor, Category, Country, ServerEpisode, EpisodeData } from '@/lib/types';
 import MovieSlider from '@/components/common/MovieSlider';
 import MovieDetailActions from '@/components/movie/MovieDetailActions';
 import DiscussionComments from '@/components/movie/DiscussionComments';
@@ -211,11 +212,43 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
                     </div>
                   )}
 
-                  {/* Director */}
-                  {movie.director && movie.director.length > 0 && (
-                    <div className="text-xs text-outline pt-1">
-                      <span className="font-bold text-on-surface">Đạo diễn: </span>
-                      {movie.director.join(', ')}
+                  {/* Director & Country */}
+                  {((movie.director && movie.director.length > 0) ||
+                    (Array.isArray(movie.country) && movie.country.length > 0)) && (
+                    <div className="flex flex-col gap-1.5 text-xs text-outline pt-1">
+                      {Array.isArray(movie.country) && movie.country.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-bold text-on-surface inline-flex items-center gap-1">
+                            <Globe2 className="w-3.5 h-3.5 text-secondary" />
+                            Quốc gia:
+                          </span>
+                          {movie.country.map((cnt: Country | string, idx: number) => {
+                            const cName = typeof cnt === 'object' ? cnt.name : cnt;
+                            const cSlug = typeof cnt === 'object' ? cnt.slug : '';
+                            return (
+                              <React.Fragment key={cSlug || cName}>
+                                {idx > 0 && <span className="text-outline/60">,</span>}
+                                {cSlug ? (
+                                  <Link
+                                    href={`/quoc-gia/${cSlug}`}
+                                    className="text-secondary hover:text-primary hover:underline font-medium transition-colors"
+                                  >
+                                    {cName}
+                                  </Link>
+                                ) : (
+                                  <span>{cName}</span>
+                                )}
+                              </React.Fragment>
+                            );
+                          })}
+                        </div>
+                      )}
+                      {movie.director && movie.director.length > 0 && (
+                        <div>
+                          <span className="font-bold text-on-surface">Đạo diễn: </span>
+                          {movie.director.join(', ')}
+                        </div>
+                      )}
                     </div>
                   )}
 
