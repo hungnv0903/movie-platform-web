@@ -77,6 +77,9 @@ export default function DiscussionComments({
   const [loadingComments, setLoadingComments] = useState(true);
   const [commentContent, setCommentContent] = useState('');
   const [replyTo, setReplyTo] = useState<{ id: string; username: string } | null>(null);
+  const [replyContent, setReplyContent] = useState('');
+  const [replySpoiler, setReplySpoiler] = useState(false);
+  const [submittingReply, setSubmittingReply] = useState(false);
   const [isSpoiler, setIsSpoiler] = useState(false);
   const [submittingComment, setSubmittingComment] = useState(false);
   const [commentError, setCommentError] = useState<string | null>(null);
@@ -179,19 +182,52 @@ export default function DiscussionComments({
         movie_slug: movieSlug,
         movie_id: movieId,
         content: finalContent,
-        parent_comment_id: replyTo?.id,
       });
 
       if (newComment && newComment._id) {
         setComments((prev) => [newComment, ...prev]);
         setCommentContent('');
         setIsSpoiler(false);
-        setReplyTo(null);
       }
     } catch (err: unknown) {
       setCommentError(extractErrorMessage(err, 'Không thể đăng bình luận lúc này.'));
     } finally {
       setSubmittingComment(false);
+    }
+  };
+
+  const handleSubmitReply = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCommentError(null);
+    if (!user || !token) {
+      openAuthModal('login');
+      return;
+    }
+    if (!replyTo) return;
+
+    const trimmed = replyContent.trim();
+    if (!trimmed) return;
+
+    setSubmittingReply(true);
+    try {
+      const finalContent = replySpoiler ? `[SPOILER]${trimmed}` : trimmed;
+      const newReply = await postCommentApi(token, {
+        movie_slug: movieSlug,
+        movie_id: movieId,
+        content: finalContent,
+        parent_comment_id: replyTo.id,
+      });
+
+      if (newReply && newReply._id) {
+        setComments((prev) => [newReply, ...prev]);
+        setReplyContent('');
+        setReplySpoiler(false);
+        setReplyTo(null);
+      }
+    } catch (err: unknown) {
+      setCommentError(extractErrorMessage(err, 'Không thể gửi trả lời lúc này.'));
+    } finally {
+      setSubmittingReply(false);
     }
   };
 
@@ -336,10 +372,19 @@ export default function DiscussionComments({
                   type="button"
                   onClick={() => {
                     const targetUser = author?.username || 'user';
-                    setReplyTo({ id: item._id, username: targetUser });
-                    setCommentContent(`@${targetUser} `);
+                    if (replyTo?.id === item._id) {
+                      setReplyTo(null);
+                      setReplyContent('');
+                      setReplySpoiler(false);
+                    } else {
+                      setReplyTo({ id: item._id, username: targetUser });
+                      setReplyContent(`@${targetUser} `);
+                      setReplySpoiler(false);
+                    }
                   }}
-                  className="inline-flex items-center gap-1 font-semibold hover:text-primary transition-colors"
+                  className={`inline-flex items-center gap-1 font-semibold transition-colors ${
+                    replyTo?.id === item._id ? 'text-primary' : 'hover:text-primary'
+                  }`}
                 >
                   <CornerDownRight className="w-3 h-3" />
                   <span>Trả lời</span>
@@ -379,10 +424,119 @@ export default function DiscussionComments({
               )}
             </div>
 
-            {/* Nested Replies with vertical thread line */}
-            {replies.length > 0 && (
+            {/* Nested Replies + Inline Reply Composer with vertical thread line */}
+            {(replies.length > 0 || (!isReply && replyTo?.id === item._id)) && (
               <div className="mt-2.5 ml-1 pl-3 border-l-2 border-surface-variant/35 space-y-2.5">
                 {replies.map((r) => renderCommentCard(r, true))}
+
+                {!isReply && replyTo?.id === item._id && (
+                  <form onSubmit={handleSubmitReply} className="flex items-start gap-2 pt-0.5">
+                    <div className="w-7 h-7 rounded-full ring-1 ring-primary/40 bg-surface-container shrink-0 flex items-center justify-center text-[11px] font-bold text-primary overflow-hidden mt-0.5">
+                      {user?.avatar ? (
+                        <SmartImage
+                          src={getImageUrl(user.avatar)}
+                          alt={user.name || user.username}
+                          width={28}
+                          height={28}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        user?.username?.charAt(0).toUpperCase() || 'U'
+                      )}
+                    </div>
+
+                    <div className="flex-1 min-w-0 rounded-2xl bg-surface-container-lowest/90 border border-primary/40 px-3 py-2">
+                      <textarea
+                        rows={2}
+                        autoFocus
+                        value={replyContent}
+                        onChange={(e) => setReplyContent(e.target.value.slice(0, 1000))}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Escape') {
+                            setReplyTo(null);
+                            setReplyContent('');
+                            setReplySpoiler(false);
+                          }
+                        }}
+                        placeholder={
+                          user
+                            ? `Trả lời @${replyTo.username}...`
+                            : 'Đăng nhập để trả lời bình luận...'
+                        }
+                        className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-slate-100 placeholder-slate-500 resize-none leading-relaxed"
+                      />
+
+                      <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-surface-variant/20 mt-1">
+                        <label className="flex items-center gap-1.5 cursor-pointer select-none group shrink-0">
+                          <input
+                            type="checkbox"
+                            checked={replySpoiler}
+                            onChange={(e) => setReplySpoiler(e.target.checked)}
+                            className="sr-only"
+                          />
+                          <div
+                            className={`w-6 h-3.5 rounded-full p-0.5 transition-colors flex items-center ${
+                              replySpoiler
+                                ? 'bg-amber-400 justify-end'
+                                : 'bg-surface-container-high justify-start'
+                            }`}
+                          >
+                            <div
+                              className={`w-2.5 h-2.5 rounded-full ${
+                                replySpoiler ? 'bg-slate-950' : 'bg-slate-400'
+                              }`}
+                            />
+                          </div>
+                          <span
+                            className={`text-[11px] font-semibold whitespace-nowrap ${
+                              replySpoiler ? 'text-amber-400' : 'text-slate-400 group-hover:text-slate-200'
+                            }`}
+                          >
+                            Spoil
+                          </span>
+                        </label>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setReplyTo(null);
+                              setReplyContent('');
+                              setReplySpoiler(false);
+                            }}
+                            className="px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white transition-colors"
+                          >
+                            Hủy
+                          </button>
+                          {!user ? (
+                            <button
+                              type="button"
+                              onClick={() => openAuthModal('login')}
+                              className="px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[11px] font-bold hover:brightness-110 transition-all"
+                            >
+                              Đăng nhập
+                            </button>
+                          ) : (
+                            <button
+                              type="submit"
+                              disabled={submittingReply || !replyContent.trim()}
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold text-slate-950 bg-gradient-to-r from-primary-container to-secondary hover:brightness-110 disabled:opacity-40 transition-all"
+                            >
+                              {submittingReply ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <>
+                                  <span>Gửi</span>
+                                  <Send className="w-2.5 h-2.5" />
+                                </>
+                              )}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                )}
               </div>
             )}
           </div>
@@ -480,27 +634,8 @@ export default function DiscussionComments({
             </div>
           )}
 
-          {/* Facebook-style Comment Composer */}
+          {/* Facebook-style Comment Composer (top-level only) */}
           <form onSubmit={handleSubmitComment} className="space-y-2">
-            {replyTo && (
-              <div className="flex items-center justify-between px-3 py-1 rounded-full bg-primary-container/15 border border-primary/30 text-[11px] text-primary ml-10 sm:ml-11">
-                <span>
-                  Đang trả lời <strong className="text-white">@{replyTo.username}</strong>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setReplyTo(null);
-                    setCommentContent('');
-                  }}
-                  className="text-slate-300 hover:text-white inline-flex items-center gap-0.5"
-                >
-                  <X className="w-3 h-3" />
-                  Hủy
-                </button>
-              </div>
-            )}
-
             <div className="flex items-start gap-2 sm:gap-2.5">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full ring-1 ring-primary/40 bg-surface-container shrink-0 flex items-center justify-center text-xs font-bold text-primary overflow-hidden mt-0.5">
                 {user?.avatar ? (
@@ -581,7 +716,7 @@ export default function DiscussionComments({
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       ) : (
                         <>
-                          <span>{replyTo ? 'Trả lời' : 'Gửi'}</span>
+                          <span>Gửi</span>
                           <Send className="w-3 h-3" />
                         </>
                       )}
