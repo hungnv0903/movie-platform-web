@@ -265,17 +265,17 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-5 shrink-0">
             {navLinks.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2.5 2xl:px-3 py-2 rounded-xl text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
+                  className={`px-1 py-2 border-b-2 text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 ${
                     isActive
-                      ? 'bg-surface-container-high text-primary shadow-[0_0_12px_rgba(160,120,255,0.15)]'
-                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                      ? 'text-primary border-primary'
+                      : 'text-on-surface-variant border-transparent hover:text-on-surface'
                   }`}
                 >
                   {item.label}
@@ -293,10 +293,10 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setCategoryDropdownOpen(!categoryDropdownOpen)}
-                className={`px-2.5 2xl:px-3 py-2 rounded-xl text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 flex items-center gap-1 ${
+                className={`px-1 py-2 border-b-2 text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 flex items-center gap-1 ${
                   pathname.startsWith('/the-loai') || categoryDropdownOpen
-                    ? 'bg-surface-container-high text-primary'
-                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                    ? 'text-primary border-primary'
+                    : 'text-on-surface-variant border-transparent hover:text-on-surface'
                 }`}
               >
                 <span>Thể Loại</span>
@@ -344,10 +344,10 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setCountryDropdownOpen(!countryDropdownOpen)}
-                className={`px-2.5 2xl:px-3 py-2 rounded-xl text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 flex items-center gap-1 ${
+                className={`px-1 py-2 border-b-2 text-[13px] 2xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 flex items-center gap-1 ${
                   pathname.startsWith('/quoc-gia') || countryDropdownOpen
-                    ? 'bg-surface-container-high text-primary'
-                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                    ? 'text-primary border-primary'
+                    : 'text-on-surface-variant border-transparent hover:text-on-surface'
                 }`}
               >
                 <span>Quốc Gia</span>
@@ -670,16 +670,23 @@ export default function Header() {
             />
           </form>
 
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navLinks.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-3 py-2.5 text-sm font-semibold transition-colors ${
+                  isActive
+                    ? 'text-primary underline decoration-primary decoration-2 underline-offset-8'
+                    : 'text-on-surface-variant hover:text-on-surface'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
 
           {/* Mobile Thể Loại Accordion */}
           <div className="border-t border-surface-variant/30 pt-2">
