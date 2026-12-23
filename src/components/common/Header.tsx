@@ -247,18 +247,18 @@ export default function Header() {
 
   return (
     <header className={headerClass}>
-      <div className="w-full px-4 sm:px-8 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
+      <div className="w-full px-3.5 sm:px-8 lg:px-10 h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
         {/* Logo & Main Navigation */}
         <div className="flex items-center gap-6 lg:gap-8">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-container to-secondary flex items-center justify-center shadow-[0_0_20px_rgba(160,120,255,0.4)] transition-transform duration-300 group-hover:scale-105">
-              <Play className="w-5 h-5 text-[#0b0f10] fill-current ml-0.5" />
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-tr from-primary-container to-secondary flex items-center justify-center shadow-[0_0_20px_rgba(160,120,255,0.4)] transition-transform duration-300 group-hover:scale-105 shrink-0">
+              <Play className="w-4 h-4 sm:w-5 sm:h-5 text-[#0b0f10] fill-current ml-0.5" />
             </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-extrabold tracking-tight text-on-surface flex items-center gap-0.5">
+            <div className="flex flex-col leading-tight">
+              <span className="text-base sm:text-xl font-extrabold tracking-tight text-on-surface flex items-center gap-0.5 leading-none">
                 Bu<span className="text-primary">Phim</span>
               </span>
-              <span className="text-[10px] text-outline tracking-wider uppercase font-semibold">
+              <span className="text-[9px] sm:text-[10px] text-outline tracking-wider uppercase font-semibold mt-0.5">
                 Bú phim cả ngày
               </span>
             </div>
@@ -637,7 +637,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => openAuthModal('login')}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface hover:text-primary transition-all border border-surface-variant/40"
+              className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface hover:text-primary transition-all border border-surface-variant/40"
             >
               <LogIn className="w-4 h-4 text-primary" />
               <span>Đăng Nhập</span>
@@ -648,9 +648,10 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface"
+            aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
+            className="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-surface-container flex items-center justify-center text-on-surface"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
           </button>
         </div>
       </div>
@@ -745,6 +746,22 @@ export default function Header() {
               </div>
             )}
           </div>
+
+          {!user && (
+            <div className="sm:hidden border-t border-surface-variant/30 pt-3 mt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openAuthModal('login');
+                }}
+                className="w-full h-10 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-[#0b0f10] text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(160,120,255,0.3)]"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Đăng Nhập</span>
+              </button>
+            </div>
+          )}
         </div>
       )}
     </header>
