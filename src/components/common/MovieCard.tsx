@@ -71,12 +71,12 @@ export default function MovieCard({ movie }: MovieCardProps) {
         </button>
 
         {/* Bottom Episode / Quality Tag */}
-        <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
-          <span className="px-2 py-0.5 rounded-md bg-surface-container-high/90 backdrop-blur-md text-on-surface-variant text-[11px] font-semibold truncate max-w-[80%]">
+        <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1.5 pointer-events-none">
+          <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-surface-container-high/90 backdrop-blur-md text-on-surface-variant text-[10px] sm:text-[11px] font-semibold truncate max-w-[68%] sm:max-w-[75%]">
             {badgeInfo.text}
           </span>
           {movie.year && (
-            <span className="text-[11px] text-outline font-bold">
+            <span className="text-[10px] sm:text-[11px] text-outline font-bold shrink-0">
               {movie.year}
             </span>
           )}
@@ -91,11 +91,11 @@ export default function MovieCard({ movie }: MovieCardProps) {
       </div>
 
       {/* Title & Metadata */}
-      <div className="flex flex-col mt-2.5 px-0.5">
-        <h3 className="text-sm font-bold text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+      <div className="flex flex-col mt-2 px-0.5">
+        <h3 className="text-[13px] sm:text-sm font-bold text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
           {movie.name}
         </h3>
-        <p className="text-xs text-outline line-clamp-1 mt-0.5">
+        <p className="text-[11px] sm:text-xs text-outline line-clamp-1 mt-0.5">
           {movie.origin_name || movie.name}
         </p>
       </div>

@@ -36,7 +36,7 @@ export default function RootLayout({
     <html lang="vi" className={`${plusJakarta.variable} dark antialiased`}>
       <body className="bg-background text-on-surface min-h-screen flex flex-col font-sans selection:bg-primary-container selection:text-on-primary-container">
         <AuthProvider>
-          <Suspense fallback={<div className="h-20 w-full bg-surface-container-lowest" />}>
+          <Suspense fallback={<div className="h-16 sm:h-20 w-full bg-surface-container-lowest" />}>
             <Header />
           </Suspense>
           <main className="flex-1 w-full">{children}</main>

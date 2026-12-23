@@ -57,7 +57,7 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
       aria-label="Phim nổi bật"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full min-h-[580px] sm:min-h-[640px] lg:h-[680px] flex items-center justify-start overflow-hidden"
+      className="relative w-full min-h-[460px] sm:min-h-[580px] lg:h-[680px] flex items-center justify-start overflow-hidden"
     >
       {/* Cross-fading Background Slides */}
       {slides.map((item, idx) => {
@@ -74,13 +74,13 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
           >
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,transparent_35%,rgba(16,20,21,0.5)_65%,rgba(16,20,21,0.92)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(16,20,21,0.88)_0%,rgba(16,20,21,0.45)_32%,transparent_58%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(16,20,21,1)_0%,rgba(16,20,21,0.45)_14%,transparent_30%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(16,20,21,1)_0%,rgba(16,20,21,0.9)_35%,rgba(16,20,21,0.35)_68%,transparent_100%)] sm:bg-[linear-gradient(to_top,rgba(16,20,21,1)_0%,rgba(16,20,21,0.45)_14%,transparent_30%)]" />
           </div>
         );
       })}
 
       {/* Hero Content */}
-      <div className="relative w-full px-4 sm:px-8 lg:px-10 pt-28 pb-16 sm:pb-12 flex flex-col justify-end lg:justify-center h-full z-10">
+      <div className="relative w-full px-4 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-12 flex flex-col justify-end lg:justify-center h-full z-10">
         <div
           key={currentMovie._id || currentMovie.slug}
           className="max-w-2xl flex flex-col gap-3.5 animate-fade-in"
@@ -125,7 +125,7 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
           </div>
 
           {/* Metadata Row */}
-          <div className="flex flex-wrap items-center gap-3.5 text-xs text-outline font-medium">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:gap-3.5 text-[11px] sm:text-xs text-slate-300 sm:text-outline font-medium">
             {currentMovie.year && (
               <span className="px-2 py-0.5 rounded bg-surface-container-highest text-amber-300 font-bold">
                 {currentMovie.year}
@@ -159,10 +159,10 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-1.5">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1.5">
             <Link
               href={`/phim/${currentMovie.slug}`}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-white text-sm font-bold shadow-[0_0_20px_rgba(160,120,255,0.4)] hover:shadow-[0_0_32px_rgba(160,120,255,0.65)] transition-all duration-300 hover:scale-[1.02]"
+              className="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-white text-xs sm:text-sm font-bold shadow-[0_0_20px_rgba(160,120,255,0.4)] hover:shadow-[0_0_32px_rgba(160,120,255,0.65)] transition-all duration-300 hover:scale-[1.02]"
             >
               <Play className="w-4 h-4 fill-current" />
               <span>Xem Ngay</span>
@@ -170,7 +170,7 @@ export default function HeroBanner({ movies, movie }: HeroBannerProps) {
 
             <Link
               href={`/phim/${currentMovie.slug}`}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high/80 hover:bg-surface-container-highest text-on-surface text-sm font-semibold backdrop-blur-md transition-all duration-200 border border-surface-variant/40"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high/80 hover:bg-surface-container-highest text-on-surface text-xs sm:text-sm font-semibold backdrop-blur-md transition-all duration-200 border border-surface-variant/40"
             >
               <Info className="w-4 h-4 text-outline" />
               <span>Chi Tiết</span>

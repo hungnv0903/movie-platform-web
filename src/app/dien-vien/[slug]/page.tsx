@@ -95,28 +95,28 @@ export default async function ActorDetailPage({ params }: ActorDetailPageProps) 
     : 'DV';
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-10 py-8 flex flex-col gap-8">
+    <div className="w-full px-4 sm:px-8 lg:px-10 py-5 sm:py-8 flex flex-col gap-5 sm:gap-8">
       {/* Top Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-outline font-medium">
-        <Link href="/" className="hover:text-primary transition-colors">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-outline font-medium">
+        <Link href="/" className="hover:text-primary transition-colors shrink-0">
           Trang chủ
         </Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <Link href="/dien-vien" className="hover:text-primary transition-colors">
+        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+        <Link href="/dien-vien" className="hover:text-primary transition-colors shrink-0">
           Diễn viên
         </Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-on-surface font-semibold">{actor.name}</span>
+        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+        <span className="text-on-surface font-semibold truncate">{actor.name}</span>
       </div>
 
       {/* Main 2-Column Layout matching design/actorr-detail.html */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Left Sidebar: Actor Profile Card (4 Columns) */}
-        <aside className="lg:col-span-4 xl:col-span-4 glass-panel rounded-2xl p-6 sm:p-7 flex flex-col gap-6 shadow-xl border border-surface-variant/40">
+        <aside className="lg:col-span-4 xl:col-span-4 glass-panel rounded-2xl p-5 sm:p-7 flex flex-col gap-5 sm:gap-6 shadow-xl border border-surface-variant/40">
           {/* Avatar Container */}
           <div className="flex flex-col items-center text-center">
             <div className="relative group mb-4">
-              <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden ring-4 ring-primary/40 shadow-[0_0_30px_rgba(160,120,255,0.3)] bg-surface-container-highest">
+              <div className="relative w-28 h-28 sm:w-44 sm:h-44 rounded-2xl overflow-hidden ring-4 ring-primary/40 shadow-[0_0_30px_rgba(160,120,255,0.3)] bg-surface-container-highest">
                 {actor.avatar ? (
                   <SmartImage
                     src={actor.avatar}
@@ -138,7 +138,7 @@ export default async function ActorDetailPage({ params }: ActorDetailPageProps) 
             </div>
 
             {/* Name & Title */}
-            <h1 className="text-2xl font-black text-on-surface tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
               {actor.name}
             </h1>
             <p className="text-xs font-semibold text-primary mt-1">

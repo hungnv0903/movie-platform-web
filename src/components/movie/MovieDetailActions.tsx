@@ -56,11 +56,11 @@ export default function MovieDetailActions({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
         {/* Primary Play Button */}
         <Link
           href={watchUrl}
-          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container via-inverse-primary to-primary-container text-[#0b0f10] font-black text-sm tracking-wide shadow-[0_0_24px_rgba(160,120,255,0.45)] hover:shadow-[0_0_32px_rgba(160,120,255,0.65)] hover:scale-[1.03] active:scale-95 transition-all duration-300"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container via-inverse-primary to-primary-container text-[#0b0f10] font-black text-sm tracking-wide shadow-[0_0_24px_rgba(160,120,255,0.45)] hover:shadow-[0_0_32px_rgba(160,120,255,0.65)] hover:scale-[1.03] active:scale-95 transition-all duration-300"
         >
           <Play className="w-4 h-4 fill-current" />
           <span>{historyItem ? `Xem tiếp (${historyItem.episodeName || 'Tập gần nhất'})` : 'Xem Ngay'}</span>

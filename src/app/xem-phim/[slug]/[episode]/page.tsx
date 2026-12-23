@@ -100,14 +100,14 @@ export default async function WatchPage({ params, searchParams }: WatchPageProps
   return (
     <div className="w-full px-4 sm:px-8 lg:px-10 pt-4 pb-20 flex flex-col gap-6">
       {/* Top Breadcrumb & Status */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pt-1 sm:pt-2">
         <Link
           href={`/phim/${movie.slug}`}
-          className="inline-flex items-center gap-2 text-sm text-on-surface hover:text-primary transition-colors group"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm text-on-surface hover:text-primary transition-colors group min-w-0 max-w-full"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          <span>
-            Quay lại thông tin phim <span className="font-bold text-primary">{cleanMovieName}</span>
+          <ArrowLeft className="w-4 h-4 shrink-0 transition-transform group-hover:-translate-x-1" />
+          <span className="truncate">
+            Quay lại <span className="font-bold text-primary">{cleanMovieName}</span>
           </span>
         </Link>
 
@@ -138,10 +138,10 @@ export default async function WatchPage({ params, searchParams }: WatchPageProps
       />
 
       {/* Movie Title & Server Controls */}
-      <div className="glass-panel p-5 rounded-2xl flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-col">
-            <h1 className="text-xl sm:text-2xl font-black text-on-surface">
+      <div className="glass-panel p-4 sm:p-5 rounded-2xl flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="flex flex-col min-w-0">
+            <h1 className="text-lg sm:text-2xl font-black text-on-surface leading-snug">
               {isSingleOrCinema ? (
                 cleanMovieName
               ) : (
@@ -196,7 +196,7 @@ export default async function WatchPage({ params, searchParams }: WatchPageProps
 
       {/* Episode Grid Selection */}
       {!isSingleOrCinema && (
-        <div className="glass-panel p-6 rounded-2xl flex flex-col gap-4">
+        <div className="glass-panel p-4 sm:p-6 rounded-2xl flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-on-surface flex items-center gap-2">
               <ListVideo className="w-4 h-4 text-secondary" />

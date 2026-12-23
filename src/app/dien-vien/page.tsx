@@ -41,18 +41,18 @@ export default async function ActorsPage({ searchParams }: ActorsPageProps) {
   const totalPages = res.totalPages || Math.ceil(total / 24) || 1;
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-10 py-8 flex flex-col gap-8">
+    <div className="w-full px-4 sm:px-8 lg:px-10 py-5 sm:py-8 flex flex-col gap-5 sm:gap-8">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-surface-variant/30">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-4 sm:pb-6 border-b border-surface-variant/30">
         <div className="flex flex-col gap-1.5">
-          <div className="flex items-center gap-2 text-xs text-primary font-bold tracking-wider uppercase">
-            <Sparkles className="w-4 h-4 text-primary" />
+          <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs text-primary font-bold tracking-wider uppercase">
+            <Sparkles className="w-4 h-4 text-primary shrink-0" />
             <span>Ngôi sao điện ảnh</span>
             <span>•</span>
             <span className="text-outline">Hơn {total > 0 ? total.toLocaleString() : '1,000+'} nghệ sĩ</span>
           </div>
           <div className="flex items-center gap-3">
-            <h1 className="text-3xl sm:text-4xl font-black text-on-surface tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-black text-on-surface tracking-tight">
               Diễn viên
             </h1>
             <span className="text-xs px-2.5 py-1 rounded-md bg-primary-container/20 text-primary font-bold border border-primary-container/30">
@@ -64,7 +64,7 @@ export default async function ActorsPage({ searchParams }: ActorsPageProps) {
         {/* Search & Quick Filters */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           {/* Nationality Fast Select */}
-          <div className="flex items-center bg-surface-container p-1 rounded-xl border border-surface-variant/40 text-xs text-on-surface-variant font-medium overflow-x-auto">
+          <div className="flex items-center bg-surface-container p-1 rounded-xl border border-surface-variant/40 text-xs text-on-surface-variant font-medium overflow-x-auto no-scrollbar">
             {POPULAR_NATIONALITIES.map((nat) => {
               const isActive = (country || '') === nat.value;
               return (
@@ -95,7 +95,7 @@ export default async function ActorsPage({ searchParams }: ActorsPageProps) {
               name="keyword"
               defaultValue={keyword || ''}
               placeholder="Tìm tên diễn viên..."
-              className="bg-transparent border-none outline-none text-xs text-on-surface placeholder:text-outline w-36 sm:w-44"
+              className="bg-transparent border-none outline-none text-xs sm:text-sm text-on-surface placeholder:text-outline w-full sm:w-44"
             />
           </form>
         </div>
@@ -103,7 +103,7 @@ export default async function ActorsPage({ searchParams }: ActorsPageProps) {
 
       {/* Actors Grid */}
       {actors.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-5">
           {actors.map((actor) => {
             const actorHref = `/dien-vien/${actor.slug || actor._id}`;
             const initials = actor.name

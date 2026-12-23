@@ -554,11 +554,11 @@ export default function DiscussionComments({
                           isSpoiler ? 'text-amber-400' : 'text-slate-400 group-hover:text-slate-200'
                         }`}
                       >
-                        Chứa Spoil (Tiết lộ nội dung)
+                        Chứa Spoil <span className="hidden sm:inline">(Tiết lộ nội dung)</span>
                       </span>
                     </label>
 
-                    <span className="text-[11px] text-slate-500 font-mono">
+                    <span className="text-[11px] text-slate-500 font-mono whitespace-nowrap shrink-0">
                       {commentContent.length} / 1000
                     </span>
                   </div>

@@ -4,11 +4,11 @@ import { Play, Shield, Mail, Heart } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-surface-container-lowest border-t border-surface-variant/40 mt-20 pt-14 pb-8">
+    <footer className="w-full bg-surface-container-lowest border-t border-surface-variant/40 mt-12 sm:mt-20 pt-10 sm:pt-14 pb-6 sm:pb-8">
       <div className="w-full px-4 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-surface-variant/20">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 pb-8 sm:pb-12 border-b border-surface-variant/20">
           {/* Brand Column */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
+          <div className="col-span-2 flex flex-col gap-3 sm:gap-4">
             <Link href="/" className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-container to-secondary flex items-center justify-center shadow-[0_0_20px_rgba(160,120,255,0.4)]">
                 <Play className="w-5 h-5 text-[#0b0f10] fill-current" />

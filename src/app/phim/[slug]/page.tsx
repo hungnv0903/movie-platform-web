@@ -97,7 +97,7 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
   return (
     <div className="w-full flex flex-col pb-20">
       {/* Cinematic Ambient Backdrop */}
-      <div className="relative w-full h-[520px] sm:h-[660px] lg:h-[780px] overflow-hidden">
+      <div className="relative w-full h-[380px] sm:h-[580px] lg:h-[760px] overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center scale-105"
           style={{ backgroundImage: `url('${backdropUrl}')` }}
@@ -107,15 +107,15 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
       </div>
 
       {/* Main Content Container */}
-      <div className="w-full px-4 sm:px-8 lg:px-10 -mt-36 sm:-mt-48 lg:-mt-60 relative z-10">
+      <div className="w-full px-4 sm:px-8 lg:px-10 -mt-32 sm:-mt-44 lg:-mt-60 relative z-10">
         {/* 2-Column Info Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* Left Column: Poster + Metadata + Integrated Actions */}
-          <div className="lg:col-span-8 flex flex-col gap-8">
-            <div className="flex flex-col gap-6 glass-panel p-6 sm:p-7 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
-              <div className="flex flex-col sm:flex-row gap-6">
+          <div className="lg:col-span-8 flex flex-col gap-6 lg:gap-8">
+            <div className="flex flex-col gap-5 sm:gap-6 glass-panel p-4 sm:p-6 lg:p-7 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+              <div className="flex flex-col sm:flex-row gap-5 sm:gap-6">
                 {/* Poster */}
-                <div className="w-48 sm:w-56 shrink-0 mx-auto sm:mx-0">
+                <div className="w-36 sm:w-52 lg:w-56 shrink-0 mx-auto sm:mx-0">
                   <div className="w-full aspect-[2/3] rounded-xl overflow-hidden shadow-[0_12px_28px_rgba(0,0,0,0.8)] border border-surface-variant/40 bg-surface-container-highest relative">
                     <SmartImage
                       src={posterUrl}
@@ -147,9 +147,9 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
                 <div className="flex flex-col gap-3 flex-1 min-w-0">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <h1 className="text-2xl sm:text-3xl font-black text-on-surface">{movie.name}</h1>
+                      <h1 className="text-xl sm:text-3xl font-black text-on-surface leading-tight">{movie.name}</h1>
                       {movie.origin_name && (
-                        <h2 className="text-base text-primary font-medium mt-1">
+                        <h2 className="text-sm sm:text-base text-primary font-medium mt-1">
                           {movie.origin_name} {movie.year ? `(${movie.year})` : ''}
                         </h2>
                       )}
@@ -271,8 +271,8 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
 
             {/* Episode List Selector (shown whenever there are multiple episodes) */}
             {!isSingleOrCinema && servers.length > 0 && (
-              <div className="glass-panel p-6 rounded-2xl flex flex-col gap-4">
-                <h3 className="text-lg font-bold text-on-surface flex items-center gap-2">
+              <div className="glass-panel p-4 sm:p-6 rounded-2xl flex flex-col gap-4">
+                <h3 className="text-base sm:text-lg font-bold text-on-surface flex items-center gap-2">
                   <span className="w-1 h-5 rounded-full bg-secondary" />
                   Danh sách tập phim
                 </h3>
@@ -282,7 +282,7 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
                     <div className="text-xs font-bold text-secondary uppercase tracking-wider">
                       {server.server_name || `Server ${sIdx + 1}`}
                     </div>
-                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2">
                       {server.server_data?.map((ep) => (
                         <Link
                           key={ep.slug}

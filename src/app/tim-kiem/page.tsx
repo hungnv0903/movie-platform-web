@@ -73,17 +73,17 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   const filterState = { keyword, category, country, year: yearStr, sort: activeSort };
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-10 py-8 flex flex-col gap-6">
+    <div className="w-full px-4 sm:px-8 lg:px-10 py-5 sm:py-8 flex flex-col gap-4 sm:gap-6">
       {/* Search Header */}
-      <div className="flex flex-col gap-1 border-b border-surface-variant/30 pb-4">
-        <div className="flex items-center gap-2">
-          <Search className="w-6 h-6 text-primary" />
-          <h1 className="text-2xl sm:text-3xl font-black text-on-surface">
+      <div className="flex flex-col gap-1 border-b border-surface-variant/30 pb-3 sm:pb-4">
+        <div className="flex items-start sm:items-center gap-2">
+          <Search className="w-5 h-5 sm:w-6 sm:h-6 text-primary shrink-0 mt-1 sm:mt-0" />
+          <h1 className="text-xl sm:text-3xl font-black text-on-surface leading-snug">
             Tìm kiếm:{' '}
             <span className="text-primary">{keyword ? `"${keyword}"` : 'Khám phá phim'}</span>
           </h1>
         </div>
-        <p className="text-sm text-outline ml-8">
+        <p className="text-xs sm:text-sm text-outline sm:ml-8">
           Tìm thấy <span className="text-secondary font-bold">{total}</span> kết quả phù hợp
         </p>
       </div>
@@ -103,7 +103,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       {/* Movies Grid */}
       {movies.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 gap-3 sm:gap-5">
           {movies.map((movie) => (
             <MovieCard key={movie._id || movie.slug} movie={movie} />
           ))}

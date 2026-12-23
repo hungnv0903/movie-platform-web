@@ -105,14 +105,14 @@ export default async function ListPage({ params, searchParams }: ListPageProps) 
   const filterState = { year: yearStr, sort: activeSort, category, country };
 
   return (
-    <div className="w-full px-4 sm:px-8 lg:px-10 py-8 flex flex-col gap-6">
+    <div className="w-full px-4 sm:px-8 lg:px-10 py-5 sm:py-8 flex flex-col gap-4 sm:gap-6">
       {/* Page Header */}
-      <div className="flex flex-col gap-1 border-b border-surface-variant/30 pb-4">
+      <div className="flex flex-col gap-1 border-b border-surface-variant/30 pb-3 sm:pb-4">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-6 rounded-full bg-primary-container" />
-          <h1 className="text-2xl sm:text-3xl font-black text-on-surface">{currentTitle}</h1>
+          <span className="w-1.5 h-5 sm:h-6 rounded-full bg-primary-container shrink-0" />
+          <h1 className="text-xl sm:text-3xl font-black text-on-surface">{currentTitle}</h1>
         </div>
-        <p className="text-sm text-outline ml-3.5">{currentSubtitle}</p>
+        <p className="text-xs sm:text-sm text-outline ml-3.5">{currentSubtitle}</p>
       </div>
 
       {/* Filter Bar */}
@@ -128,7 +128,7 @@ export default async function ListPage({ params, searchParams }: ListPageProps) 
 
       {/* Movies Grid */}
       {movies.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 gap-3 sm:gap-5">
           {movies.map((movie) => (
             <MovieCard key={movie._id || movie.slug} movie={movie} />
           ))}

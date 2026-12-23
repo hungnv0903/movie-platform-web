@@ -48,10 +48,10 @@ export default function FilterBar({
     <form
       action={actionPath}
       method="GET"
-      className="glass-panel rounded-2xl p-4 flex flex-wrap items-end gap-3 border border-surface-variant/30"
+      className="glass-panel rounded-2xl p-3 sm:p-4 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2.5 sm:gap-3 border border-surface-variant/30"
     >
       {showSearch && (
-        <div className="flex flex-col gap-1 flex-1 min-w-[200px]">
+        <div className="col-span-2 sm:flex-1 flex flex-col gap-1 sm:min-w-[200px]">
           <label htmlFor="filter-keyword" className="text-[11px] font-bold uppercase tracking-wider text-outline">
             Từ khóa
           </label>
@@ -70,7 +70,7 @@ export default function FilterBar({
       )}
 
       {!hideCategory && categories.length > 0 && (
-        <div className="flex flex-col gap-1 min-w-[150px] flex-1 sm:flex-none">
+        <div className="flex flex-col gap-1 min-w-0 sm:min-w-[150px]">
           <label htmlFor="filter-category" className="text-[11px] font-bold uppercase tracking-wider text-outline">
             Thể loại
           </label>
@@ -78,7 +78,7 @@ export default function FilterBar({
             id="filter-category"
             name="category"
             defaultValue={selectedCategory}
-            className="h-10 px-3 rounded-xl bg-surface-container border border-surface-variant/40 text-xs text-on-surface outline-none focus:border-primary-container"
+            className="w-full h-10 px-2.5 sm:px-3 rounded-xl bg-surface-container border border-surface-variant/40 text-xs text-on-surface outline-none focus:border-primary-container"
           >
             <option value="">Tất cả thể loại</option>
             {categories.map((cat) => (
@@ -91,7 +91,7 @@ export default function FilterBar({
       )}
 
       {!hideCountry && countries.length > 0 && (
-        <div className="flex flex-col gap-1 min-w-[150px] flex-1 sm:flex-none">
+        <div className="flex flex-col gap-1 min-w-0 sm:min-w-[150px]">
           <label htmlFor="filter-country" className="text-[11px] font-bold uppercase tracking-wider text-outline">
             Quốc gia
           </label>
@@ -99,7 +99,7 @@ export default function FilterBar({
             id="filter-country"
             name="country"
             defaultValue={selectedCountry}
-            className="h-10 px-3 rounded-xl bg-surface-container border border-surface-variant/40 text-xs text-on-surface outline-none focus:border-primary-container"
+            className="w-full h-10 px-2.5 sm:px-3 rounded-xl bg-surface-container border border-surface-variant/40 text-xs text-on-surface outline-none focus:border-primary-container"
           >
             <option value="">Tất cả quốc gia</option>
             {countries.map((c) => (
@@ -111,7 +111,7 @@ export default function FilterBar({
         </div>
       )}
 
-      <div className="flex flex-col gap-1 min-w-[120px] flex-1 sm:flex-none">
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[120px]">
         <label htmlFor="filter-year" className="text-[11px] font-bold uppercase tracking-wider text-outline">
           Năm phát hành
         </label>
@@ -119,7 +119,7 @@ export default function FilterBar({
           id="filter-year"
           name="year"
           defaultValue={selectedYear}
-          className="h-10 px-3 rounded-xl bg-surface-container border border-surface-variant/40 text-xs text-on-surface outline-none focus:border-primary-container"
+          className="w-full h-10 px-2.5 sm:px-3 rounded-xl bg-surface-container border border-surface-variant/40 text-xs text-on-surface outline-none focus:border-primary-container"
         >
           <option value="">Tất cả năm</option>
           {YEAR_OPTIONS.map((yr) => (
@@ -130,7 +130,7 @@ export default function FilterBar({
         </select>
       </div>
 
-      <div className="flex flex-col gap-1 min-w-[140px] flex-1 sm:flex-none">
+      <div className="flex flex-col gap-1 min-w-0 sm:min-w-[140px]">
         <label htmlFor="filter-sort" className="text-[11px] font-bold uppercase tracking-wider text-outline">
           Sắp xếp
         </label>
@@ -138,7 +138,7 @@ export default function FilterBar({
           id="filter-sort"
           name="sort"
           defaultValue={selectedSort}
-          className="h-10 px-3 rounded-xl bg-surface-container border border-surface-variant/40 text-xs text-on-surface outline-none focus:border-primary-container"
+          className="w-full h-10 px-2.5 sm:px-3 rounded-xl bg-surface-container border border-surface-variant/40 text-xs text-on-surface outline-none focus:border-primary-container"
         >
           {SORT_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -148,10 +148,10 @@ export default function FilterBar({
         </select>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="col-span-2 sm:col-span-1 flex items-center gap-2">
         <button
           type="submit"
-          className="h-10 px-4 rounded-xl bg-primary-container text-[#0b0f10] text-xs font-bold hover:brightness-110 transition-all inline-flex items-center gap-1.5 shadow-[0_0_12px_rgba(160,120,255,0.25)]"
+          className="flex-1 sm:flex-none justify-center h-10 px-4 rounded-xl bg-primary-container text-[#0b0f10] text-xs font-bold hover:brightness-110 transition-all inline-flex items-center gap-1.5 shadow-[0_0_12px_rgba(160,120,255,0.25)]"
         >
           <Filter className="w-3.5 h-3.5" />
           <span>Lọc phim</span>
@@ -160,7 +160,7 @@ export default function FilterBar({
         {hasActiveFilters && (
           <Link
             href={showSearch && keyword ? `${actionPath}?keyword=${encodeURIComponent(keyword)}` : actionPath}
-            className="h-10 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-semibold border border-surface-variant/40 inline-flex items-center gap-1.5 transition-colors"
+            className="h-10 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-semibold border border-surface-variant/40 inline-flex items-center gap-1.5 transition-colors shrink-0"
             title="Đặt lại bộ lọc"
           >
             <RotateCcw className="w-3.5 h-3.5" />

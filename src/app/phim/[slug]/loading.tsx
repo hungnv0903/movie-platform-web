@@ -1,22 +1,22 @@
 export default function MovieDetailLoading() {
   return (
     <div className="w-full flex flex-col pb-20 animate-pulse">
-      {/* Cinematic Ambient Backdrop (matches h-[520px] sm:h-[660px] lg:h-[780px]) */}
-      <div className="relative w-full h-[520px] sm:h-[660px] lg:h-[780px] overflow-hidden bg-surface-container-low">
+      {/* Cinematic Ambient Backdrop (matches h-[380px] sm:h-[580px] lg:h-[760px]) */}
+      <div className="relative w-full h-[380px] sm:h-[580px] lg:h-[760px] overflow-hidden bg-surface-container-low">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,transparent_30%,rgba(16,20,21,0.55)_65%,rgba(16,20,21,0.95)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(16,20,21,1)_0%,rgba(16,20,21,0.4)_15%,transparent_35%)]" />
       </div>
 
-      {/* Main Content Container (matches -mt-36 sm:-mt-48 lg:-mt-60) */}
-      <div className="w-full px-4 sm:px-8 lg:px-10 -mt-36 sm:-mt-48 lg:-mt-60 relative z-10">
+      {/* Main Content Container (matches -mt-32 sm:-mt-44 lg:-mt-60) */}
+      <div className="w-full px-4 sm:px-8 lg:px-10 -mt-32 sm:-mt-44 lg:-mt-60 relative z-10">
         {/* 2-Column Info Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* Left Column: Poster + Metadata + Integrated Actions + Episodes + Comments */}
-          <div className="lg:col-span-8 flex flex-col gap-8">
+          <div className="lg:col-span-8 flex flex-col gap-6 lg:gap-8">
             {/* Poster + Metadata + Action Bar Card */}
-            <div className="flex flex-col gap-6 glass-panel p-6 sm:p-7 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
-              <div className="flex flex-col sm:flex-row gap-6">
-                <div className="w-48 sm:w-56 shrink-0 mx-auto sm:mx-0">
+            <div className="flex flex-col gap-5 sm:gap-6 glass-panel p-4 sm:p-6 lg:p-7 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+              <div className="flex flex-col sm:flex-row gap-5 sm:gap-6">
+                <div className="w-36 sm:w-52 lg:w-56 shrink-0 mx-auto sm:mx-0">
                   <div className="w-full aspect-[2/3] rounded-xl bg-surface-container-highest border border-surface-variant/40" />
                 </div>
 

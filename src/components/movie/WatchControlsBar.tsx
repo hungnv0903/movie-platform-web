@@ -73,9 +73,9 @@ export default function WatchControlsBar({
 
   return (
     <>
-      <div className="cinema-focus-target flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl glass-panel text-xs font-semibold">
+      <div className="cinema-focus-target flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-2xl glass-panel text-[11px] sm:text-xs font-semibold">
         {/* Left Switches: Auto next & Theater Mode */}
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <button
             type="button"
             onClick={handleToggleAutoNext}

@@ -2,7 +2,7 @@ export default function HomeLoading() {
   return (
     <div className="w-full flex flex-col pb-20 animate-pulse">
       {/* Hero Slider Skeleton */}
-      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:h-[680px] bg-surface-container-low overflow-hidden flex items-center">
+      <section className="relative w-full min-h-[460px] sm:min-h-[580px] lg:h-[680px] bg-surface-container-low overflow-hidden flex items-center">
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b0f10] via-surface-container/60 to-surface-container-high/30" />
         <div className="relative w-full px-4 sm:px-8 lg:px-10 pt-28 pb-16 sm:pb-12 flex flex-col justify-end lg:justify-center h-full z-10">
           <div className="max-w-2xl flex flex-col gap-4">

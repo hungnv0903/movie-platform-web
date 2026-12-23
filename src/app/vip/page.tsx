@@ -16,13 +16,13 @@ const FEATURES = [
 
 export default function VipPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6 sm:space-y-8">
       <div className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
           <Crown className="w-4 h-4 fill-current" />
           <span>BuPhim VIP PRO</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-on-surface">
+        <h1 className="text-2xl sm:text-4xl font-black text-on-surface">
           Trải Nghiệm Thành Viên BuPhim
         </h1>
         <p className="text-sm text-outline max-w-xl mx-auto">

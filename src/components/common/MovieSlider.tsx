@@ -32,24 +32,24 @@ export default function MovieSlider({ title, subtitle, viewAllHref, movies }: Mo
   return (
     <section className="w-full flex flex-col gap-4 py-4">
       {/* Section Header */}
-      <div className="flex items-end justify-between px-1">
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-6 rounded-full bg-gradient-to-b from-primary-container to-secondary" />
-            <h2 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
+      <div className="flex items-end justify-between gap-3 px-0.5 sm:px-1">
+        <div className="flex flex-col min-w-0 flex-1">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-1.5 h-5 sm:h-6 rounded-full bg-gradient-to-b from-primary-container to-secondary shrink-0" />
+            <h2 className="text-lg sm:text-2xl font-black text-on-surface tracking-tight truncate">
               {title}
             </h2>
           </div>
           {subtitle && (
-            <p className="text-xs text-outline mt-1 ml-3.5">{subtitle}</p>
+            <p className="text-[11px] sm:text-xs text-outline mt-1 ml-3.5 line-clamp-1">{subtitle}</p>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {viewAllHref && (
             <Link
               href={viewAllHref}
-              className="text-xs sm:text-sm font-semibold text-primary hover:text-primary-fixed transition-colors mr-2"
+              className="text-xs sm:text-sm font-semibold text-primary hover:text-primary-fixed transition-colors whitespace-nowrap sm:mr-2"
             >
               Xem tất cả →
             </Link>
@@ -85,7 +85,7 @@ export default function MovieSlider({ title, subtitle, viewAllHref, movies }: Mo
         {movies.map((movie) => (
           <div
             key={movie._id || movie.slug}
-            className="w-[150px] sm:w-[180px] md:w-[200px] shrink-0"
+            className="w-[138px] sm:w-[175px] md:w-[195px] shrink-0"
           >
             <MovieCard movie={movie} />
           </div>

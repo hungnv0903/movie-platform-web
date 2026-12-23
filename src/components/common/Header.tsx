@@ -247,7 +247,7 @@ export default function Header() {
 
   return (
     <header className={headerClass}>
-      <div className="w-full px-4 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-4">
+      <div className="w-full px-4 sm:px-8 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
         {/* Logo & Main Navigation */}
         <div className="flex items-center gap-6 lg:gap-8">
           <Link href="/" className="flex items-center gap-3 group">
