@@ -35,8 +35,8 @@ export default function MovieSlider({ title, subtitle, viewAllHref, movies }: Mo
       <div className="flex items-end justify-between gap-3 px-0.5 sm:px-1">
         <div className="flex flex-col min-w-0 flex-1">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-1.5 h-5 sm:h-6 rounded-full bg-gradient-to-b from-primary-container to-secondary shrink-0" />
-            <h2 className="text-lg sm:text-2xl font-black text-on-surface tracking-tight truncate">
+            <span className="w-1 sm:w-1.5 h-5 sm:h-6 rounded-full bg-gradient-to-b from-primary-container to-secondary shrink-0" />
+            <h2 className="text-base sm:text-xl lg:text-2xl font-black text-on-surface tracking-tight truncate">
               {title}
             </h2>
           </div>

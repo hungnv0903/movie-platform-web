@@ -56,7 +56,7 @@ export default function MovieDetailActions({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
         {/* Primary Play Button */}
         <Link
           href={watchUrl}
@@ -66,78 +66,81 @@ export default function MovieDetailActions({
           <span>{historyItem ? `Xem tiếp (${historyItem.episodeName || 'Tập gần nhất'})` : 'Xem Ngay'}</span>
         </Link>
 
-        {/* Trailer Button */}
-        {trailerEmbed && (
+        {/* Secondary Actions: 1 compact icon-above-label row on mobile, inline pills on desktop */}
+        <div className="grid grid-flow-col auto-cols-fr gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+          {/* Trailer Button */}
+          {trailerEmbed && (
+            <button
+              type="button"
+              onClick={() => setTrailerOpen(true)}
+              className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-surface-container-highest/70 hover:bg-surface-bright text-on-surface hover:text-rose-400 transition-colors text-[10px] sm:text-sm font-semibold border border-surface-variant/30 sm:border-surface-variant/40 whitespace-nowrap"
+            >
+              <Clapperboard className="w-4 h-4 text-rose-400 shrink-0" />
+              <span>Trailer</span>
+            </button>
+          )}
+
+          {/* Favorite Button */}
           <button
             type="button"
-            onClick={() => setTrailerOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-rose-400 transition-colors text-xs sm:text-sm font-semibold border border-surface-variant/40"
-          >
-            <Clapperboard className="w-4 h-4 text-rose-400" />
-            <span>Trailer</span>
-          </button>
-        )}
-
-        {/* Favorite Button */}
-        <button
-          type="button"
-          onClick={() => void toggleFavorite(movie.slug, movie._id)}
-          className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl transition-all duration-200 text-xs sm:text-sm font-semibold border ${
-            fav
-              ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-[0_0_16px_rgba(244,63,94,0.3)]'
-              : 'bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-tertiary border-surface-variant/40'
-          }`}
-        >
-          <Heart
-            className={`w-4 h-4 transition-transform active:scale-125 ${
-              fav ? 'fill-rose-400 text-rose-400' : 'text-tertiary'
+            onClick={() => void toggleFavorite(movie.slug, movie._id)}
+            className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-3.5 py-2 sm:py-2.5 rounded-xl transition-all duration-200 text-[10px] sm:text-sm font-semibold border whitespace-nowrap ${
+              fav
+                ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 shadow-[0_0_16px_rgba(244,63,94,0.3)]'
+                : 'bg-surface-container-highest/70 hover:bg-surface-bright text-on-surface hover:text-tertiary border-surface-variant/30 sm:border-surface-variant/40'
             }`}
-          />
-          <span>{fav ? 'Đã thích' : 'Yêu thích'}</span>
-        </button>
+          >
+            <Heart
+              className={`w-4 h-4 shrink-0 transition-transform active:scale-125 ${
+                fav ? 'fill-rose-400 text-rose-400' : 'text-tertiary'
+              }`}
+            />
+            <span>{fav ? 'Đã thích' : 'Yêu thích'}</span>
+          </button>
 
-        {/* Add to Playlist Button */}
-        <button
-          type="button"
-          title="Thêm vào danh sách"
-          onClick={() => setPlaylistModalOpen(true)}
-          className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-primary transition-colors text-xs sm:text-sm font-semibold border border-surface-variant/40"
-        >
-          <BookmarkPlus className="w-4 h-4 text-primary" />
-          <span>Danh sách</span>
-        </button>
+          {/* Add to Playlist Button */}
+          <button
+            type="button"
+            title="Thêm vào danh sách"
+            onClick={() => setPlaylistModalOpen(true)}
+            className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-surface-container-highest/70 hover:bg-surface-bright text-on-surface hover:text-primary transition-colors text-[10px] sm:text-sm font-semibold border border-surface-variant/30 sm:border-surface-variant/40 whitespace-nowrap"
+          >
+            <BookmarkPlus className="w-4 h-4 text-primary shrink-0" />
+            <span>Danh sách</span>
+          </button>
 
-        {/* Rating Button */}
-        <button
-          type="button"
-          onClick={() => setRatingModalOpen(true)}
-          className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-amber-400 transition-colors text-xs sm:text-sm font-semibold border border-surface-variant/40"
-        >
-          <Star className="w-4 h-4 text-amber-400" />
-          <span>Đánh giá</span>
-        </button>
+          {/* Rating Button */}
+          <button
+            type="button"
+            onClick={() => setRatingModalOpen(true)}
+            className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-surface-container-highest/70 hover:bg-surface-bright text-on-surface hover:text-amber-400 transition-colors text-[10px] sm:text-sm font-semibold border border-surface-variant/30 sm:border-surface-variant/40 whitespace-nowrap"
+          >
+            <Star className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>Đánh giá</span>
+          </button>
 
-        {/* Share Button */}
-        <button
-          type="button"
-          onClick={() => void handleShare()}
-          className="relative flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-container-highest/80 hover:bg-surface-bright text-on-surface hover:text-secondary transition-colors text-xs sm:text-sm font-semibold border border-surface-variant/40"
-        >
-          {copied ? (
-            <>
-              <Check className="w-4 h-4 text-emerald-400" />
-              <span className="text-emerald-400 font-bold">Đã chép!</span>
-            </>
-          ) : (
-            <>
-              <Share2 className="w-4 h-4 text-secondary" />
-              <span>Chia sẻ</span>
-            </>
-          )}
-        </button>
+          {/* Share Button */}
+          <button
+            type="button"
+            onClick={() => void handleShare()}
+            className="relative flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-surface-container-highest/70 hover:bg-surface-bright text-on-surface hover:text-secondary transition-colors text-[10px] sm:text-sm font-semibold border border-surface-variant/30 sm:border-surface-variant/40 whitespace-nowrap"
+          >
+            {copied ? (
+              <>
+                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="text-emerald-400 font-bold">Đã chép</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="w-4 h-4 text-secondary shrink-0" />
+                <span>Chia sẻ</span>
+              </>
+            )}
+          </button>
+        </div>
 
         {historyItem && (
-          <div className="ml-auto hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-outline border border-surface-variant/30">
+          <div className="sm:ml-auto hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-outline border border-surface-variant/30">
             <Sparkles className="w-3.5 h-3.5 text-secondary" />
             <span>Đã xem {historyItem.progressPercent}%</span>
           </div>

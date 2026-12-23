@@ -26,19 +26,19 @@ export default function WidescreenMovieRow({
   return (
     <section className="flex flex-col gap-4">
       {/* Section Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-1.5 h-6 bg-primary rounded-full shadow-[0_0_8px_rgba(208,188,255,0.8)]" />
-          <h2 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-1 sm:w-1.5 h-5 sm:h-6 bg-primary rounded-full shadow-[0_0_8px_rgba(208,188,255,0.8)] shrink-0" />
+          <h2 className="text-base sm:text-xl lg:text-2xl font-black text-on-surface tracking-tight leading-snug">
             {title}
           </h2>
         </div>
         <Link
           href={viewAllHref}
-          className="text-xs font-semibold text-outline hover:text-primary flex items-center gap-1 transition-colors group"
+          className="text-[11px] sm:text-xs font-semibold text-outline hover:text-primary flex items-center gap-0.5 sm:gap-1 transition-colors group shrink-0 whitespace-nowrap"
         >
           <span>Xem thêm</span>
-          <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>
 

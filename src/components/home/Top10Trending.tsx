@@ -26,9 +26,9 @@ export default function Top10Trending({
     <section className="flex flex-col gap-4 p-4 sm:p-6 rounded-2xl bg-surface-container-lowest/80 backdrop-blur-md border border-surface-variant/20 shadow-md">
       {/* Section Header with Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <Flame className="w-6 h-6 text-primary drop-shadow-[0_0_8px_rgba(208,188,255,0.6)]" />
-          <h2 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
+        <div className="flex items-center gap-2 min-w-0">
+          <Flame className="w-5 h-5 sm:w-6 sm:h-6 text-primary drop-shadow-[0_0_8px_rgba(208,188,255,0.6)] shrink-0" />
+          <h2 className="text-base sm:text-xl lg:text-2xl font-black text-on-surface tracking-tight leading-snug">
             Top 10 Phim Thịnh Hành Hôm Nay
           </h2>
         </div>

@@ -21,12 +21,12 @@ export default function MovieDetailLoading() {
                 </div>
 
                 <div className="flex flex-col gap-3 flex-1 min-w-0">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
                     <div className="min-w-0 flex-1 space-y-2">
-                      <div className="h-9 w-3/4 rounded-xl bg-surface-container-high" />
-                      <div className="h-5 w-1/2 rounded-lg bg-surface-container" />
+                      <div className="h-8 sm:h-9 w-3/4 rounded-xl bg-surface-container-high" />
+                      <div className="h-4 sm:h-5 w-1/2 rounded-lg bg-surface-container" />
                     </div>
-                    <div className="h-9 w-36 rounded-xl bg-surface-container-lowest/90 border border-surface-variant/30 shrink-0" />
+                    <div className="h-7 sm:h-9 w-32 sm:w-36 rounded-lg sm:rounded-xl bg-surface-container-lowest/90 border border-surface-variant/30 shrink-0 self-start sm:self-auto" />
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -56,13 +56,15 @@ export default function MovieDetailLoading() {
               </div>
 
               {/* Integrated Action Bar Skeleton */}
-              <div className="pt-5 border-t border-surface-variant/30 flex flex-wrap items-center gap-2.5">
-                <div className="h-10 w-32 rounded-xl bg-primary-container/35" />
-                <div className="h-10 w-24 rounded-xl bg-surface-container-high" />
-                <div className="h-10 w-28 rounded-xl bg-surface-container-high" />
-                <div className="h-10 w-24 rounded-xl bg-surface-container-high hidden sm:block" />
-                <div className="h-10 w-24 rounded-xl bg-surface-container-high hidden sm:block" />
-                <div className="h-10 w-24 rounded-xl bg-surface-container-high hidden md:block" />
+              <div className="pt-5 border-t border-surface-variant/30 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
+                <div className="h-10 w-full sm:w-32 rounded-xl bg-primary-container/35" />
+                <div className="grid grid-flow-col auto-cols-fr gap-1.5 sm:flex sm:items-center sm:gap-2">
+                  <div className="h-12 sm:h-10 sm:w-24 rounded-xl bg-surface-container-high" />
+                  <div className="h-12 sm:h-10 sm:w-24 rounded-xl bg-surface-container-high" />
+                  <div className="h-12 sm:h-10 sm:w-24 rounded-xl bg-surface-container-high" />
+                  <div className="h-12 sm:h-10 sm:w-24 rounded-xl bg-surface-container-high" />
+                  <div className="h-12 sm:h-10 sm:w-24 rounded-xl bg-surface-container-high" />
+                </div>
               </div>
             </div>
 

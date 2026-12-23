@@ -145,7 +145,7 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
 
                 {/* Movie Metadata Details */}
                 <div className="flex flex-col gap-3 flex-1 min-w-0">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
                     <div className="min-w-0 flex-1">
                       <h1 className="text-xl sm:text-3xl font-black text-on-surface leading-tight">{movie.name}</h1>
                       {movie.origin_name && (
@@ -156,18 +156,18 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
                     </div>
 
                     {/* Rating Badge */}
-                    <div className="shrink-0 text-sm">
+                    <div className="shrink-0 self-start sm:self-auto text-xs sm:text-sm">
                       {hasRealRating ? (
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-lowest/90 font-bold text-amber-400 border border-amber-400/20 shadow-sm">
-                          <Star className="w-4 h-4 fill-amber-400" />
+                        <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-surface-container-lowest/90 font-bold text-amber-400 border border-amber-400/20 shadow-sm">
+                          <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400" />
                           <span>{ratingSummary.avgRating}</span>
-                          <span className="text-outline text-xs font-normal">
+                          <span className="text-outline text-[11px] sm:text-xs font-normal">
                             /10 ({ratingSummary.totalRatings})
                           </span>
                         </div>
                       ) : (
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-lowest/90 text-outline text-xs font-semibold border border-surface-variant/30">
-                          <Star className="w-3.5 h-3.5 text-slate-500" />
+                        <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-surface-container-lowest/90 text-outline text-[11px] sm:text-xs font-semibold border border-surface-variant/30">
+                          <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-500" />
                           <span>Chưa có đánh giá</span>
                         </div>
                       )}
