@@ -51,7 +51,7 @@ export default async function HomePage() {
   const featuredActors = actorsRes.items || [];
 
   return (
-    <div className="w-full flex flex-col pb-20">
+    <div className="w-full flex flex-col pb-6 sm:pb-8">
       {/* Hero Slider Section */}
       <HeroBanner movies={heroMovies} />
 

@@ -1,6 +1,6 @@
 export default function MovieDetailLoading() {
   return (
-    <div className="w-full flex flex-col pb-20 animate-pulse">
+    <div className="w-full flex flex-col pb-6 sm:pb-8 animate-pulse">
       {/* Cinematic Ambient Backdrop (matches h-[380px] sm:h-[580px] lg:h-[760px]) */}
       <div className="relative w-full h-[380px] sm:h-[580px] lg:h-[760px] overflow-hidden bg-surface-container-low">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,transparent_30%,rgba(16,20,21,0.55)_65%,rgba(16,20,21,0.95)_100%)]" />

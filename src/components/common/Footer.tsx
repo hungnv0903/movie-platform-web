@@ -4,7 +4,7 @@ import { Play, Shield, Mail, Heart } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-surface-container-lowest border-t border-surface-variant/40 mt-12 sm:mt-20 pt-10 sm:pt-14 pb-6 sm:pb-8">
+    <footer className="w-full bg-surface-container-lowest border-t border-surface-variant/40 mt-6 sm:mt-8 pt-8 sm:pt-12 pb-6 sm:pb-8">
       <div className="w-full px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 pb-8 sm:pb-12 border-b border-surface-variant/20">
           {/* Brand Column */}

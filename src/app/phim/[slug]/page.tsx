@@ -95,7 +95,7 @@ export default async function MovieDetailPage({ params }: MovieDetailPageProps) 
   const hasRealRating = ratingSummary && ratingSummary.totalRatings > 0;
 
   return (
-    <div className="w-full flex flex-col pb-20">
+    <div className="w-full flex flex-col pb-6 sm:pb-8">
       {/* Cinematic Ambient Backdrop */}
       <div className="relative w-full h-[380px] sm:h-[580px] lg:h-[760px] overflow-hidden">
         <div
