@@ -56,7 +56,7 @@ export default function MovieDetailActions({
 
   return (
     <>
-      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 sm:gap-2.5">
         {/* Primary Play Button */}
         <Link
           href={watchUrl}

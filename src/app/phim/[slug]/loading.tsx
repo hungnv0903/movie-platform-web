@@ -56,7 +56,7 @@ export default function MovieDetailLoading() {
               </div>
 
               {/* Integrated Action Bar Skeleton */}
-              <div className="pt-5 border-t border-surface-variant/30 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
+              <div className="pt-5 border-t border-surface-variant/30 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 sm:gap-2.5">
                 <div className="h-10 w-full sm:w-32 rounded-xl bg-primary-container/35" />
                 <div className="grid grid-flow-col auto-cols-fr gap-1.5 sm:flex sm:items-center sm:gap-2">
                   <div className="h-12 sm:h-10 sm:w-24 rounded-xl bg-surface-container-high" />
