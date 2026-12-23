@@ -241,9 +241,9 @@ export default function Header() {
 
   const headerClass = isTransparentHeader
     ? isScrolled
-      ? 'fixed top-0 left-0 right-0 z-50 bg-[#0b0f10]/95 backdrop-blur-2xl border-b border-surface-variant/20 shadow-lg shadow-black/40 transition-all duration-300'
-      : 'fixed top-0 left-0 right-0 z-50 bg-transparent border-none shadow-none transition-all duration-300'
-    : 'sticky top-0 z-50 w-full glass-nav border-b border-surface-variant/20 shadow-lg shadow-black/40 transition-all duration-200';
+      ? 'fixed top-0 left-0 right-0 z-50 bg-[#0b0f10]/95 backdrop-blur-2xl border-0 shadow-lg shadow-black/40 transition-[background-color,box-shadow] duration-300'
+      : 'fixed top-0 left-0 right-0 z-50 bg-transparent border-0 shadow-none transition-[background-color,box-shadow] duration-300'
+    : 'sticky top-0 z-50 w-full glass-nav border-0 shadow-lg shadow-black/40 transition-[background-color,box-shadow] duration-200';
 
   return (
     <header className={headerClass}>
