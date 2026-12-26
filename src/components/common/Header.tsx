@@ -123,13 +123,19 @@ export default function Header() {
   useEffect(() => {
     getCategories()
       .then((data) => {
-        if (data && data.length > 0) setCategories(data);
+        if (Array.isArray(data)) {
+          const visible = data.filter((c) => c.is_public !== false);
+          if (visible.length > 0) setCategories(visible);
+        }
       })
       .catch(() => {});
 
     getCountries()
       .then((data) => {
-        if (data && data.length > 0) setCountries(data);
+        if (Array.isArray(data)) {
+          const visible = data.filter((c) => c.is_public !== false);
+          if (visible.length > 0) setCountries(visible);
+        }
       })
       .catch(() => {});
   }, []);

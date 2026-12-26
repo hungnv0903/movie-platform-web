@@ -237,15 +237,17 @@ export async function incrementMovieViewApi(slug: string): Promise<{ view?: numb
 }
 
 export async function getCategories(): Promise<Category[]> {
-  return fetchApi<Category[]>('/categories', {
-    next: { revalidate: 3600 },
+  const items = await fetchApi<Category[]>('/categories', {
+    next: { revalidate: 60 },
   });
+  return Array.isArray(items) ? items.filter((item) => item.is_public !== false) : [];
 }
 
 export async function getCountries(): Promise<Country[]> {
-  return fetchApi<Country[]>('/countries', {
-    next: { revalidate: 3600 },
+  const items = await fetchApi<Country[]>('/countries', {
+    next: { revalidate: 60 },
   });
+  return Array.isArray(items) ? items.filter((item) => item.is_public !== false) : [];
 }
 
 export async function searchMovies(keyword: string, page = 1, limit = 24): Promise<PaginatedResponse<Movie>> {
